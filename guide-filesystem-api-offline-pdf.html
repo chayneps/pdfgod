@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chayneps.github.io/guide-filesystem-api-offline-pdf.html">
+  <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
+  <meta name="google-adsense-account" content="ca-pub-2755334129768775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
+  <title>Desktop-Class File Saving: File System Access API &amp; Offline Single-File HTML — PDFGod v18</title>
+  <meta name="description" content="How PDFGod v18 overwrites existing PDF files directly on disk using the W3C File System Access API, avoids numbered browser downloads like invoice (1).pdf, and bundles Web Workers via Blob URLs for air-gapped offline execution.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Desktop-Class File Saving in Web Apps: The W3C File System Access API & Self-Contained Offline HTML Architecture",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://chayneps.github.io/guide-filesystem-api-offline-pdf.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin='round'><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l2 2 4-4"/></svg>
+        <span>PDFGod</span>
+        <span class="brand-version">v18</span>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html">Knowledge Base</a>
+        <a href="guide.html">User Guide</a>
+        <a href="guide-thai-pdf.html">Thai PDF</a>
+        <a href="guide-pdf-to-excel.html">PDF to Excel</a>
+        <a href="guide-pdf-security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="articles.html">Knowledge Base</a> <span>/</span> <span>File System API &amp; Offline</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">Engineering Deep Dive &bull; Web Platform APIs</div>
+      <h1>Desktop-Class File Saving: The W3C File System Access API &amp; Offline HTML Architecture</h1>
+      <p>Why traditional browser downloads always create numbered duplicates like <code>document (1).pdf</code>, how PDFGod v18 replaces files directly on disk using <code>createWritable()</code>, and how a single 3.5 MB HTML file runs PDF.js workers completely offline.</p>
+      <div class="byline">Authored by <strong>Chayne P.S.</strong> &bull; Modules: <code>js/ui-controller.js</code>, <code>build-single-file.js</code> &bull; December 20, 2026</div>
+    </header>
+
+    <section class="article-section">
+      <h2>1. Why <code>&lt;a download&gt;</code> Can Never Overwrite a Local File</h2>
+      <p>Before the W3C File System Access API existed, web applications could save generated binary data solely by creating an in-memory <code>Blob</code> URL, attaching it to a hidden anchor element (<code>&lt;a download="invoice.pdf"&gt;</code>), and triggering a synthetic click.</p>
+      <p>For strict browser security reasons, download managers intentionally refuse to overwrite existing files in the user's Downloads directory silently. Saving <code>invoice.pdf</code> five times during an editing session produces five separate files: <code>invoice.pdf</code>, <code>invoice (1).pdf</code>, <code>invoice (2).pdf</code>, <code>invoice (3).pdf</code>, and <code>invoice (4).pdf</code> — making it dangerously easy to attach the wrong outdated draft to an email.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>2. How PDFGod v18 Implements True In-Place Disk Overwrites</h2>
+      <p>Version 18 integrates the full W3C <strong>File System Access API</strong> lifecycle across open, drag-and-drop, Save, Save As, and Extract Pages workflows:</p>
+      <ol>
+        <li><strong>Retaining the Handle on Open:</strong> Clicking <strong>Open PDF</strong> or <strong>Choose PDF File</strong> invokes <code>window.showOpenFilePicker()</code> (restricted to <code>application/pdf</code>). The returned <code>FileSystemFileHandle</code> is saved as <code>this.currentFileHandle</code> for the duration of the editing session.</li>
+        <li><strong>Retaining the Handle on Drag-and-Drop:</strong> Dropping a file from Finder or Windows Explorer onto the PDFGod viewport calls <code>dataTransfer.items[0].getAsFileSystemHandle()</code>, capturing write-capable handles even without clicking a file dialog.</li>
+        <li><strong>Permission Verification &amp; Atomic Write:</strong> When clicking <strong>Save</strong> (<kbd>Ctrl+S</kbd>) and confirming <em>Yes, Replace</em> on a file whose name matches <code>currentFileHandle.name</code>, PDFGod checks <code>queryPermission({ mode: 'readwrite' })</code> (calling <code>requestPermission()</code> if needed), then writes exported bytes directly to the original file via:</li>
+      </ol>
+      <pre><code>const writable = await fileHandle.createWritable();
+await writable.write(exportedPdfBytes);
+await writable.close(); // Atomically swaps temporary stream into original file</code></pre>
+      <p>Because browsers write into a temporary swap file first and replace the target atomically only inside <code>writable.close()</code>, an interrupted tab or crash never leaves a half-written corrupted PDF on disk.</p>
+
+      <div class="callout callout-success"><strong>Save As &amp; Safe Rename:</strong> If the header filename is changed, or the PDF was generated via <strong>Try Sample PDF</strong> / <strong>Create Blank PDF</strong>, PDFGod invokes <code>window.showSaveFilePicker()</code> — presenting the native OS save dialog with native folder browsing and OS-level overwrite confirmation.</div>
+    </section>
+
+    <div class="ad-box">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2755334129768775"
+           data-ad-slot="1967935125"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>try { if (window.location.protocol.startsWith('http')) (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}</script>
+    </div>
+
+    <section class="article-section">
+      <h2>3. Browser Compatibility &amp; Automatic Graceful Fallback</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Browser Engine</th>
+              <th><code>showOpenFilePicker</code></th>
+              <th><code>showSaveFilePicker</code></th>
+              <th>PDFGod Save Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Google Chrome / Chromium (Desktop)</td><td>Supported</td><td>Supported</td><td>Direct in-place overwrite via <code>createWritable()</code></td></tr>
+            <tr><td>Microsoft Edge (Desktop)</td><td>Supported</td><td>Supported</td><td>Direct in-place overwrite via <code>createWritable()</code></td></tr>
+            <tr><td>Brave / Opera / Vivaldi</td><td>Supported (flag/default)</td><td>Supported</td><td>Direct overwrite where enabled, fallback otherwise</td></tr>
+            <tr><td>Mozilla Firefox</td><td>Not supported</td><td>Not supported</td><td>Automatic Blob <code>&lt;a download&gt;</code> fallback</td></tr>
+            <tr><td>Apple Safari (macOS / iOS)</td><td>Not supported</td><td>Not supported</td><td>Automatic Blob <code>&lt;a download&gt;</code> fallback</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <h2>4. Dual Deployment: Fast Modular Web App vs. Offline <code>pdfgod.html</code></h2>
+      <p>Starting in this documentation architecture update, <code>build-single-file.js</code> builds two synchronized editions on every release from one shared codebase:</p>
+      <ul>
+        <li><strong>Modular Web Edition (<code>index.html</code> — ~90 KB HTML):</strong> Served at <code>chayneps.github.io/</code> and <code>chayneps.github.io/pdfgod/</code>. References external <code>css/</code>, <code>vendor/</code>, and <code>js/</code> files so browsers cache scripts independently and search engines parse the entire HTML document comfortably below crawler size caps.</li>
+        <li><strong>Self-Contained Offline Edition (<code>pdfgod.html</code> — ~3.5 MB):</strong> Served at <a href="https://chayneps.github.io/pdfgod/pdfgod.html"><code>chayneps.github.io/pdfgod/pdfgod.html</code></a>. Inlines every stylesheet, <code>PDF.js</code>, <code>PDF-Lib</code>, <code>Fontkit</code>, Sarabun TrueType fonts, and application modules into one portable file — with zero advertising scripts — ready to run directly from a USB drive or air-gapped workstation.</li>
+      </ul>
+
+      <h3>Running the PDF.js Web Worker From <code>file://</code> URLs</h3>
+      <p>Opening a standard web app over <code>file://</code> usually fails immediately because browsers block <code>new Worker('./vendor/pdf.worker.min.js')</code> under strict null-origin CORS rules. Inside <code>pdfgod.html</code>, the bundler embeds the full PDF.js worker script inside an inert <code>&lt;script type="text/javascript-worker" id="pdf-worker-code"&gt;</code> tag. At startup, <code>js/pdf-engine.js</code> wraps that text into a same-origin Blob URL:</p>
+      <pre><code>const workerCodeEl = document.getElementById('pdf-worker-code');
+if (workerCodeEl &amp;&amp; workerCodeEl.textContent.trim().length &gt; 0) {
+  const blob = new Blob([workerCodeEl.textContent], { type: 'application/javascript' });
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(blob);
+} else {
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.js';
+}</code></pre>
+      <p>That dual-path initialization gives the online web edition fast external caching while keeping the downloadable offline file 100% functional without any local HTTP server.</p>
+      <h3>Frequently Asked Questions About Direct Disk Saving &amp; Offline Use</h3>
+      <ul>
+        <li><strong>Why does Chrome ask for permission to edit the file after reopening a tab?</strong> Browsers enforce explicit user consent before granting write access to local paths. Clicking <em>Save changes</em> on the native browser prompt grants write access strictly to that single selected file — never to surrounding folders or unrelated documents.</li>
+        <li><strong>What happens if a file is read-only or locked by another PDF viewer?</strong> If Adobe Acrobat or a cloud sync client locks the PDF on disk, <code>createWritable()</code> throws a write error. PDFGod catches the error cleanly and automatically falls back to <code>window.showSaveFilePicker()</code> so edited work can be saved safely under a new filename with zero data loss.</li>
+        <li><strong>Can <code>pdfgod.html</code> be placed inside a shared company network folder or USB stick?</strong> Yes. Because every script, stylesheet, worker, and Sarabun font binary is embedded inside that single HTML file with zero CDN or advertising requests, double-clicking <code>pdfgod.html</code> launches the complete editor in seconds on Windows, macOS, and Linux desktops — even with zero internet access.</li>
+        <li><strong>Why does the online edition use external CSS and JS files instead of one huge HTML file?</strong> Loading external assets allows browsers to cache <code>pdf.min.js</code>, <code>pdf-lib.min.js</code>, and <code>thai-support.js</code> separately across visits while keeping the root HTML document around ~90 KB — far faster to download on mobile connections and comfortably beneath search engine crawler HTML truncation thresholds.</li>
+        <li><strong>How do future updates stay synchronized between both editions?</strong> Running <code>node build-single-file.js</code> compiles <code>pdfgod.html</code> (offline single-file, ad-free) and generates <code>index.html</code> (modular web edition) from the exact same <code>template.html</code> and <code>js/</code> sources in one step, archiving previous single-file versions automatically with <code>noindex</code> meta tags.</li>
+        <li><strong>What if a user drags a PDF onto Safari or Firefox?</strong> Both browsers still open and edit the PDF fully inside memory via the standard File API; clicking <strong>Save</strong> uses the universal Blob <code>&lt;a download&gt;</code> path so the finished document exports cleanly every time.</li>
+      </ul>
+    </section>
+
+    <section class="related-guides">
+      <h2>Quick Takeaway &amp; Next Steps</h2>
+      <p style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 14px;">Desktop-class document editing on the web demands saving changes back into the original file cleanly rather than littering the Downloads folder with numbered duplicates. By combining the W3C File System Access API on Chromium browsers with universal Blob download fallbacks on Firefox and Safari — plus a self-contained ad-free <code>pdfgod.html</code> offline bundle powered by Blob-URL Web Workers — PDFGod adapts cleanly to online, mobile, and air-gapped environments alike.</p>
+      <h2>Related Engineering Guides</h2>
+      <div class="related-grid">
+        <a href="guide-hipaa-gdpr-local-pdf.html" class="guide-card"><div class="guide-card-tag">Compliance</div><h3>Air-Gapped &amp; Local Workflows</h3><p>Using offline pdfgod.html for maximum privacy on confidential files.</p></a>
+        <a href="guide-pdf-to-excel.html" class="guide-card"><div class="guide-card-tag">Data Extraction</div><h3>PDF Tables to Excel (.xlsx)</h3><p>Native OS Save Picker integration during spreadsheet workbook export.</p></a>
+        <a href="changelog.html" class="guide-card"><div class="guide-card-tag">Releases</div><h3>v1–v18 Engineering Changelog</h3><p>Full release notes documenting Version 18's File System Access rollout.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
+      <a href="guide.html">User Guide</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
+      <a href="changelog.html">Changelog</a> &bull;
+      <a href="about.html">About</a> &bull;
+      <a href="contact.html">Contact</a> &bull;
+      <a href="privacy.html">Privacy</a> &bull;
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
+    </p>
+    <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
+  </footer>
+</body>
+</html>

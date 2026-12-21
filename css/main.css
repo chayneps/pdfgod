@@ -449,3 +449,97 @@ body.is-opening-pdf,
 body.is-opening-pdf * {
   cursor: wait !important;
 }
+
+/* Landing Page Mode (Clean normal-scrolling website until a PDF is opened) */
+.landing-header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.landing-header-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.landing-header-nav a:hover {
+  color: var(--text-light);
+  background-color: var(--bg-surface);
+}
+
+body:not(.is-landing) .landing-header-nav {
+  display: none !important;
+}
+
+html.is-landing,
+body.is-landing {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+body.is-landing #app {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+body.is-landing .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: auto;
+  min-height: var(--header-height);
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 20px;
+}
+
+body.is-landing .app-body {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+body.is-landing .app-viewport {
+  height: auto !important;
+  min-height: calc(100vh - var(--header-height)) !important;
+  max-height: none !important;
+  overflow: visible !important;
+  background-color: var(--bg-app);
+  padding: 36px 16px 64px;
+}
+
+body.is-landing .doc-title-wrapper,
+body.is-landing .toolbar-container,
+body.is-landing .app-sidebar,
+body.is-landing #btn-print-header,
+body.is-landing #btn-toggle-password,
+body.is-landing #btn-undo,
+body.is-landing #btn-redo,
+body.is-landing #btn-shortcuts,
+body.is-landing .header-actions .tool-separator,
+body.is-landing .header-actions .dropdown-wrapper {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  body.is-landing .landing-header-nav {
+    order: 3;
+    width: 100%;
+    padding-top: 4px;
+    border-top: 1px solid rgba(51, 65, 85, 0.55);
+  }
+}

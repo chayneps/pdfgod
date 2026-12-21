@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chayneps.github.io/guide-batch-pdf-headers.html">
+  <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
+  <meta name="google-adsense-account" content="ca-pub-2755334129768775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
+  <title>Batch-Editing Recurring Headers, Footers &amp; Disclaimers Across Multi-Page PDFs — PDFGod v18</title>
+  <meta name="description" content="How to update recurring headers, footers, addresses, and legal disclaimers across 50+ page PDFs simultaneously using PDFGod's spatial bounding-box matcher, Visual Layout Preview stage, and LocalStorage Saved Layers.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Batch-Editing Recurring Headers, Footers, Bates Numbers & Disclaimers Across Multi-Page PDFs",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://chayneps.github.io/guide-batch-pdf-headers.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l2 2 4-4"/></svg>
+        <span>PDFGod</span>
+        <span class="brand-version">v18</span>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html">Knowledge Base</a>
+        <a href="guide.html">User Guide</a>
+        <a href="guide-thai-pdf.html">Thai PDF</a>
+        <a href="guide-pdf-to-excel.html">PDF to Excel</a>
+        <a href="guide-pdf-security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="articles.html">Knowledge Base</a> <span>/</span> <span>Batch Header Editing</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">Engineering Deep Dive &bull; Multi-Page Automation</div>
+      <h1>Batch-Editing Recurring Headers, Footers &amp; Disclaimers Across Multi-Page PDFs</h1>
+      <p>How PDFGod detects repeated headers, revision lines, and divider rules across dozens of pages — and applies typography, spacing, and stream-level replacements uniformly from one interactive preview stage.</p>
+      <div class="byline">Authored by <strong>Chayne P.S.</strong> &bull; Module: <code>js/ui-controller.js</code> &bull; December 20, 2026</div>
+    </header>
+
+    <section class="article-section">
+      <h2>1. The Multi-Page Maintenance Problem</h2>
+      <p>Corporate policy packets, financial statements, legal leases, and technical manuals commonly repeat identical header blocks, copyright notices, street addresses, or confidentiality footers across 20 to 100 pages. Without the original Microsoft Word or Adobe InDesign source file, editing every page manually introduces inconsistent vertical alignment, mismatched font sizes, and missed pages.</p>
+      <p>PDFGod's <strong>Multi-Page Batch Group Editor</strong> solves this workflow directly inside the browser by treating a group of selected text lines and divider rules on one page as a spatial template, scanning the entire document for matching regions, and updating every matched page simultaneously.</p>
+
+      <figure class="figure-box">
+        <img src="docs/screenshots/02-match-across-pages-preview.png" alt="Multi-page batch header and disclaimer editor with visual layout preview">
+        <div class="figure-caption">PDFGod's Visual Layout Preview lets users adjust line wording, spacing, bolding, and horizontal centering before committing changes across all matched pages.</div>
+      </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>2. How Spatial Coordinate Tolerance Matching Works</h2>
+      <p>When a user clicks <strong>Match Across Pages</strong>, PDFGod cannot rely solely on exact string equality because multi-page documents often contain minor variations — such as a page shifting 1 point during PDF generation or a footer printing <code>Rev 2.1 — Page 4</code> on one page and <code>Rev 2.1 — Page 5</code> on the next.</p>
+      <p>Instead, the matcher evaluates three combined signals on every page:</p>
+      <ul>
+        <li><strong>Normalized Bounding-Box Anchor:</strong> Compares each candidate block's X/Y position and width relative to the page dimensions within configurable tolerance bands so headers placed identically on Letter or A4 pages match reliably.</li>
+        <li><strong>Text &amp; Token Similarity:</strong> Checks exact matches first and falls back gracefully when surrounding lines match identical company names, disclaimers, or divider rules.</li>
+        <li><strong>Vector Rule Grouping:</strong> Marquee-selecting a header block together with its underline or horizontal divider line allows the batch editor to remove or reposition the divider rule cleanly across every matched page alongside the text.</li>
+      </ul>
+      <div class="callout"><strong>Preventing Accidental Overwrites:</strong> Every candidate match is listed with its page number inside the Batch Group Widget so individual pages (such as a cover page or appendix table) can be unchecked before clicking <strong>Apply</strong>.</div>
+    </section>
+
+    <div class="ad-box">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2755334129768775"
+           data-ad-slot="1967935125"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>try { if (window.location.protocol.startsWith('http')) (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}</script>
+    </div>
+
+    <section class="article-section">
+      <h2>3. Fine-Tuning Offsets Inside the Visual Layout Preview Stage</h2>
+      <p>The Batch Group Widget embeds a live scaled <strong>Visual Layout Preview</strong> stage displaying relative coordinates (<code>dx</code>, <code>dy</code> in points) for every line in the group:</p>
+      <ol>
+        <li><strong>Add, Edit, or Remove Lines:</strong> Click <strong>+ Add Line</strong> to expand a 1-line address into a 3-line corporate letterhead, or delete obsolete disclaimers cleanly.</li>
+        <li><strong>One-Click Snap Controls:</strong> Use <strong>Center Horizontally</strong> (measured against true rendered glyph widths), <strong>Align Left</strong>, or <strong>Even Spacing</strong> to distribute multi-line blocks with consistent vertical rhythm.</li>
+        <li><strong>Unified Typography Controls:</strong> Switch font family (Helvetica, Times Roman, Courier, Arial, Georgia, or Sarabun for Thai), point size, bold/italic styling, and hex color across the entire group at once.</li>
+        <li><strong>Non-Destructive Revert:</strong> If an adjustment looks off after applying, the <strong>Revert</strong> control restores the original pre-batch document state cleanly via the undo/byte-snapshot stack.</li>
+      </ol>
+    </section>
+
+    <section class="article-section">
+      <h2>4. Reusable Overlays: Saved Snippets &amp; Saved Layers in LocalStorage</h2>
+      <p>Teams that repeatedly stamp the same boilerplate disclosure, branch office address, signature block, or "CONFIDENTIAL — INTERNAL USE ONLY" banner onto incoming PDFs do not need to rebuild the layout every session. PDFGod offers two persistent client-side libraries stored exclusively inside browser <code>localStorage</code>:</p>
+      <ul>
+        <li><strong>Saved Snippets (Batch Widget):</strong> Stores multi-line text groups with relative offsets, font weights, colors, and alignment modes inside the Batch Group Editor for instant reuse on future multi-page packets.</li>
+        <li><strong>Saved Layers (Left Sidebar):</strong> Captures any combination of text annotations, vector shapes, stamps, and transparent PNG signatures from a document, complete with a live hover thumbnail preview so overlays can be dropped onto any page with one click.</li>
+      </ul>
+
+      <figure class="figure-box">
+        <img src="docs/screenshots/10-saved-layers.png" alt="Saved Layers sidebar menu with hover previews in PDFGod" loading="lazy">
+        <div class="figure-caption">Saved Layers live in browser localStorage with live hover previews and never transmit templates or stamps across the network.</div>
+      </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>5. Recommended Workflow for Clean 50-Page Updates</h2>
+      <ol>
+        <li>Open the document in <strong>2-column or 3-column layout mode</strong> so repeated headers across consecutive pages are visually obvious at a glance.</li>
+        <li>Save a backup copy first (or rely on <kbd>Ctrl+Shift+S</kbd> <em>Save As</em> for the first pass) before committing large batch stream edits across 50+ pages.</li>
+        <li>Inspect Page 1, a middle page, and the final page after clicking <strong>Apply</strong> to verify cover pages, landscape appendices, and margin limits remain clean.</li>
+        <li>Note that sidebar thumbnails update in sync at Retina resolution so visual anomalies jump out immediately without scrolling every full-size page.</li>
+      </ol>
+      <h3>Edge Cases &amp; Batch-Editing Troubleshooting</h3>
+      <ul>
+        <li><strong>Mixed Portrait &amp; Landscape Pages:</strong> Documents combining US Letter portrait contracts with wide landscape spreadsheet appendices place headers at different horizontal widths. Review the matched page checklist and uncheck landscape sheets before applying portrait-centered header coordinates; update landscape sheets in a quick second batch pass.</li>
+        <li><strong>Dynamic Page Numbers Inside Footers:</strong> If a footer reads <code>Page 1 of 20</code>, <code>Page 2 of 20</code>, and so on, marquee-select only the static boilerplate segment (such as the company name, copyright year, or confidential notice) rather than including the page counter digits inside the replacement group.</li>
+        <li><strong>Headers Embedded Inside Form XObjects:</strong> Accounting platforms and ERP generators often draw repeated company logos and headers inside nested PDF Form XObjects referenced across every page. PDFGod scans and strips targeted text tokens inside Form XObject streams as well, preventing stale old addresses from showing back up underneath revised text.</li>
+        <li><strong>Backing Up Saved Snippets &amp; Layers:</strong> Because Saved Snippets and Saved Layers live in browser <code>localStorage</code> tied to the site origin (<code>chayneps.github.io</code>), keep a blank template PDF containing favorite stamps or letterheads saved in a project folder if switching computers or browsers frequently.</li>
+        <li><strong>Comparing Before &amp; After Outputs:</strong> Export a proof copy with a new filename when replacing legal disclaimers across large packets, then scroll through side-by-side in 3-column view to verify zero lines overlapped body content or top margins.</li>
+        <li><strong>Batch Updating Bilingual Thai &amp; English Headers:</strong> When changing an English corporate footer into bilingual English + Thai text, switch the font dropdown inside the Batch Group Widget to <code>Sarabun</code> and slightly increase vertical spacing between lines inside the Visual Layout Preview stage so stacked Thai tone marks clear neighboring divider rules cleanly.</li>
+      </ul>
+    </section>
+
+    <section class="related-guides">
+      <h2>Quick Takeaway &amp; Next Steps</h2>
+      <p style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 14px;">Replacing recurring disclaimers, addresses, or revision stamps across long contracts no longer requires returning to original Word source files or manually fixing fifty separate pages. Combine spatial matching inside PDFGod's Batch Group Editor with Visual Layout Preview snap controls to produce uniform, aligned headers across every matched page in seconds — and store favorite recurring overlays locally in Saved Layers or Saved Snippets for instant reuse on future document packets.</p>
+      <h2>Related Engineering Guides</h2>
+      <div class="related-grid">
+        <a href="guide-edit-pdf-text.html" class="guide-card"><div class="guide-card-tag">Vector Text</div><h3>In-Place PDF Text Matrices</h3><p>Understanding how individual line positions and font metrics work.</p></a>
+        <a href="guide-organize-merge-split-pdf.html" class="guide-card"><div class="guide-card-tag">Page Tree</div><h3>Lossless Merge, Split &amp; Rotate</h3><p>Combine multi-page PDF packets cleanly before applying batch headers.</p></a>
+        <a href="guide-pdf-security.html" class="guide-card"><div class="guide-card-tag">Security</div><h3>Stream Redaction &amp; AES-256</h3><p>Confirming replaced old header strings are stripped from PDF bytes.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
+      <a href="guide.html">User Guide</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
+      <a href="changelog.html">Changelog</a> &bull;
+      <a href="about.html">About</a> &bull;
+      <a href="contact.html">Contact</a> &bull;
+      <a href="privacy.html">Privacy</a> &bull;
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
+    </p>
+    <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
+  </footer>
+</body>
+</html>

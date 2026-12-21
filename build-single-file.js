@@ -76,14 +76,18 @@ function bundle() {
   // 3. Read base HTML template
   const rawHtml = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 
-  // Strip external CSS links for the single-file offline bundle
+  // Strip external CSS links and AdSense tags/rules for the single-file offline bundle
   let html = rawHtml.replace(/\s*<link\s+rel="stylesheet"\s+href="[^"]*">/gi, '');
+  html = html.replace(/\s*<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*>\s*<\/script>/gi, '');
+  html = html.replace(/\s*<!-- Google AdSense Editorial Banner[\s\S]*?<\/div>\s*(?=<!-- 2\. Step-by-Step)/i, '\n            ');
+  html = html.replace(/\s*<div class="landing-ad-section">[\s\S]*?<\/script>\s*<\/div>/gi, '');
+  const offlineCss = combinedCss.replace(/\s*ins\.adsbygoogle\[data-ad-status="unfilled"\]\s*\{[^}]*\}/gi, '');
 
   // Strip external script tags at bottom
   html = html.replace(/<!-- Vendor Scripts.*?<\/script>\s*<!-- Application Modules -->.*?<\/body>/is, '</body>');
 
   // Inject CSS into <head>
-  const styleTag = `\n  <style>\n${combinedCss}\n  </style>\n</head>`;
+  const styleTag = `\n  <style>\n${offlineCss}\n  </style>\n</head>`;
   html = html.replace('</head>', () => styleTag);
 
   // Inject Worker script and combined JS before </body>

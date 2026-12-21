@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-landing">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,12 +44,12 @@
   <link rel="stylesheet" href="css/canvas.css">
   <link rel="stylesheet" href="css/modals.css">
 </head>
-<body>
+<body class="is-landing">
   <div id="app">
     <!-- Top Application Header -->
     <header class="app-header">
       <div class="brand-section">
-        <a href="#" class="brand-logo" title="PDFGod Browser PDF Editor">
+        <a href="index.html" class="brand-logo" title="PDFGod Browser PDF Editor">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
@@ -67,6 +67,17 @@
           <input type="text" class="doc-title-input" value="document.pdf" spellcheck="false">
         </div>
       </div>
+
+      <nav class="landing-header-nav" aria-label="Primary Navigation">
+        <a href="articles.html">Knowledge Base</a>
+        <a href="guide.html">User Guide</a>
+        <a href="guide-thai-pdf.html">Thai PDF</a>
+        <a href="guide-pdf-to-excel.html">PDF to Excel</a>
+        <a href="guide-pdf-security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
 
       <div class="header-actions">
         <!-- Open File -->
@@ -470,13 +481,28 @@
               </svg>
             </div>
             <h2 class="dropzone-title">Open or drop a PDF here</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; max-width: 520px; line-height: 1.5;">
+              Edit original PDF text in place, sign contracts, batch-update recurring headers, redact sensitive strings, convert tables to Excel (.xlsx), and overwrite files directly on disk — 100% locally in the browser.
+            </p>
 
             <div class="dropzone-actions">
-              <button class="btn btn-primary" id="btn-dropzone-open" style="padding: 10px 20px; font-size: 0.95rem;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+              <button class="btn btn-primary" id="btn-dropzone-open" style="padding: 10px 18px; font-size: 0.92rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 17px; height: 17px;">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
                 <span>Choose PDF File</span>
+              </button>
+              <button class="btn btn-accent" id="btn-dropzone-sample" type="button" style="padding: 10px 16px; font-size: 0.92rem;" title="Generate and open a realistic 1-page sample invoice PDF locally">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+                <span>Try Sample PDF</span>
+              </button>
+              <button class="btn btn-secondary" id="btn-dropzone-blank" type="button" style="padding: 10px 16px; font-size: 0.92rem;" title="Start a new blank A4 PDF document">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>Create Blank PDF</span>
               </button>
             </div>
 
@@ -504,13 +530,14 @@
           <section class="landing-documentation">
             <!-- Site Navigation Bar -->
             <nav class="landing-nav-bar" aria-label="Site Documentation & Resources">
-              <a href="guide.html" class="landing-nav-link">📘 Tutorials &amp; User Guide</a>
-              <a href="guide-thai-pdf.html" class="landing-nav-link">🇹🇭 Thai PDF Engine</a>
-              <a href="guide-pdf-to-excel.html" class="landing-nav-link">📊 PDF to Excel (.xlsx)</a>
-              <a href="guide-pdf-security.html" class="landing-nav-link">🛡️ Redaction &amp; AES-256</a>
-              <a href="changelog.html" class="landing-nav-link">🚀 Release Notes (v1–v18)</a>
-              <a href="about.html" class="landing-nav-link">⚙️ About</a>
-              <a href="contact.html" class="landing-nav-link">✉️ Contact</a>
+              <a href="articles.html" class="landing-nav-link">📚 Knowledge Base</a>
+              <a href="guide.html" class="landing-nav-link">📘 User Guide</a>
+              <a href="guide-edit-pdf-text.html" class="landing-nav-link">✍️ Edit Text</a>
+              <a href="guide-batch-pdf-headers.html" class="landing-nav-link">📑 Batch Headers</a>
+              <a href="guide-thai-pdf.html" class="landing-nav-link">🇹🇭 Thai PDF</a>
+              <a href="guide-pdf-to-excel.html" class="landing-nav-link">📊 PDF to Excel</a>
+              <a href="guide-pdf-security.html" class="landing-nav-link">🛡️ Security</a>
+              <a href="guide-filesystem-api-offline-pdf.html" class="landing-nav-link">💾 Offline &amp; Disk Save</a>
             </nav>
 
             <!-- 1. Overview, Core Benefits & Visual Tour -->
@@ -684,33 +711,100 @@
               </div>
             </div>
 
-            <!-- 4. Technical Architecture, Deep-Dive Articles & Recent Releases -->
+            <!-- 4. Technical Architecture, Deep-Dive Articles & Compatibility Matrix -->
             <div class="landing-doc-section">
               <h3>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                Engineering Deep-Dives &amp; Recent Releases (v18)
+                PDF Engineering Knowledge Base &amp; Version 18 Capabilities
               </h3>
               <p>
-                PDFGod combines Mozilla's <code>PDF.js</code> rendering engine with <code>PDF-Lib</code> and <code>@pdf-lib/fontkit</code> for true vector reconstruction, custom TrueType CMap glyph shaping, and 256-bit AES encryption. In <strong>Version 18</strong>, PDFGod integrates the W3C <strong>File System Access API</strong> (<code>showOpenFilePicker</code>, <code>showSaveFilePicker</code>, and <code>FileSystemFileHandle.createWritable()</code>) so you can overwrite existing PDF files directly in place on your disk without browser download managers creating duplicate numbered copies.
+                PDFGod combines Mozilla's <code>PDF.js</code> rendering engine with <code>PDF-Lib</code> and <code>@pdf-lib/fontkit</code> for true vector reconstruction, custom TrueType CMap glyph shaping, and 256-bit AES encryption. In <strong>Version 18</strong>, PDFGod integrates the W3C <strong>File System Access API</strong> (<code>showOpenFilePicker</code>, <code>showSaveFilePicker</code>, and <code>FileSystemFileHandle.createWritable()</code>) so existing PDF files are overwritten directly in place on disk without browser download managers generating numbered duplicates such as <code>invoice (1).pdf</code>.
+              </p>
+              <p>
+                Explore all nine original technical engineering guides inside the <a href="articles.html" style="color: #60a5fa;">PDFGod Knowledge Base</a>:
               </p>
 
               <div class="landing-article-links">
+                <a href="guide-edit-pdf-text.html" class="landing-article-card">
+                  <h4>✍️ In-Place PDF Text Matrices</h4>
+                  <p>Extracting affine text matrices, font matching, two-stage box vs. caret UX, arrow-key nudging, and Center-on-Page width math.</p>
+                </a>
+                <a href="guide-batch-pdf-headers.html" class="landing-article-card">
+                  <h4>📑 Batch Multi-Page Headers</h4>
+                  <p>Spatial coordinate matching across 50+ pages, Visual Layout Preview offsets, and reusable LocalStorage Saved Layers.</p>
+                </a>
+                <a href="guide-sign-pdf-online.html" class="landing-article-card">
+                  <h4>🖋️ Signatures &amp; Company Seals</h4>
+                  <p>Quadratic Bézier ink smoothing, ESIGN/UETA electronic signature overview, script fonts, and aspect-locked PNG stamps.</p>
+                </a>
+                <a href="guide-organize-merge-split-pdf.html" class="landing-article-card">
+                  <h4>🗂️ Lossless Page Management</h4>
+                  <p>Page-tree copying without recompression, 1/2/3-column sorting, shift-click extraction, and synchronized 90° annotation rotation.</p>
+                </a>
                 <a href="guide-thai-pdf.html" class="landing-article-card">
                   <h4>🇹🇭 Solving Thai PDF Typography</h4>
-                  <p>How PDFGod handles stacked tone marks, Sarabun TrueType embedding, Windows-874 PUA normalization, and ToUnicode CMaps.</p>
+                  <p>Stacked tone marks, bundled Sarabun TrueType fonts, Windows-874 PUA normalization, and ToUnicode CMap repair.</p>
                 </a>
                 <a href="guide-pdf-to-excel.html" class="landing-article-card">
-                  <h4>📊 Extracting PDF Tables to Excel</h4>
-                  <p>Spatial grid clustering, horizontal/vertical vector line extraction, and pure JavaScript OpenXML (.xlsx) workbook generation.</p>
+                  <h4>📊 PDF Tables to Excel (.xlsx)</h4>
+                  <p>Vector path border parsing, Y-baseline row clustering, currency detection, and zero-dependency OpenXML ZIP packaging.</p>
                 </a>
                 <a href="guide-pdf-security.html" class="landing-article-card">
                   <h4>🛡️ Stream Redaction &amp; AES-256</h4>
-                  <p>Why visual black boxes leak hidden text, how real BT...ET stream redaction works, and client-side AES-256 encryption.</p>
+                  <p>Why black overlay boxes leak text, stripping BT...ET stream tokens, RC4 vs. AES-256 revisions, and post-redaction audits.</p>
+                </a>
+                <a href="guide-filesystem-api-offline-pdf.html" class="landing-article-card">
+                  <h4>💾 File System API &amp; Offline HTML</h4>
+                  <p>Direct disk overwrites with FileSystemFileHandle, Chromium vs. Safari/Firefox fallbacks, and Blob-URL Web Worker bundling.</p>
+                </a>
+                <a href="guide-hipaa-gdpr-local-pdf.html" class="landing-article-card">
+                  <h4>🔒 HIPAA, GDPR &amp; Local Workflows</h4>
+                  <p>Data minimization for medical EOBs and tax records, verifying zero outbound traffic in DevTools, and localStorage hygiene.</p>
                 </a>
               </div>
 
+              <h4 style="color: var(--text-light); font-size: 1rem; margin: 22px 0 8px;">Browser &amp; File System Access Compatibility Matrix</h4>
+              <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 6px;">
+                  <thead>
+                    <tr style="background: rgba(15, 23, 42, 0.7);">
+                      <th style="text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #93c5fd;">Browser</th>
+                      <th style="text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #93c5fd;">PDF Editing &amp; Export</th>
+                      <th style="text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #93c5fd;">Direct In-Place Save</th>
+                      <th style="text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #93c5fd;">Offline Single-File</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #f8fafc;">Google Chrome / Edge</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Full support</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #34d399;">Native overwrite (<code>createWritable</code>)</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Yes</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #f8fafc;">Brave / Opera / Vivaldi</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Full support</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #34d399;">Native overwrite (where enabled)</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Yes</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #f8fafc;">Mozilla Firefox</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Full support</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Standard download fallback</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Yes</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 10px; color: #f8fafc;">Apple Safari (macOS/iOS)</td>
+                      <td style="padding: 8px 10px; color: var(--text-muted);">Full support</td>
+                      <td style="padding: 8px 10px; color: var(--text-muted);">Standard download fallback</td>
+                      <td style="padding: 8px 10px; color: var(--text-muted);">Yes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
               <p style="margin-top: 16px;">
-                Browse the complete <a href="guide.html" style="color: #60a5fa;">PDFGod User Guide</a>, review all updates in the <a href="changelog.html" style="color: #60a5fa;">v1–v18 Changelog</a>, or download the standalone <a href="https://chayneps.github.io/pdfgod/pdfgod.html" style="color: #60a5fa;">offline single-file HTML bundle</a>.
+                Browse the complete <a href="guide.html" style="color: #60a5fa;">PDFGod User Guide</a>, review every release in the <a href="changelog.html" style="color: #60a5fa;">v1–v18 Changelog</a>, inspect the <a href="about.html" style="color: #60a5fa;">Architecture &amp; Author Overview</a>, or download the standalone <a href="https://chayneps.github.io/pdfgod/pdfgod.html" style="color: #60a5fa;">offline single-file HTML bundle</a>.
               </p>
             </div>
 
@@ -721,30 +815,39 @@
                 Privacy Policy &amp; Advertising Disclosures
               </h3>
               <p>
-                <strong>Document Privacy Commitment:</strong> PDFGod does not collect, inspect, store, or transmit any documents, text contents, images, or signature graphics that you open or edit in this software. All operations take place strictly within your local device memory.
+                <strong>Document Privacy Commitment:</strong> PDFGod does not collect, inspect, store, or transmit any documents, text contents, images, or signature graphics opened or edited in this software. All document operations execute strictly inside local device memory.
               </p>
               <p>
-                <strong>Third-Party Advertising &amp; Cookies:</strong> Third-party advertising companies, including Google AdSense, serve advertisements when you visit this website. Google and its advertising partners use cookies (such as the Google DoubleClick cookie) to serve relevant advertisements based on a user's prior visits to this website or other sites on the Internet.
+                <strong>Third-Party Advertising &amp; Cookies:</strong> Third-party advertising partners, including Google AdSense, serve advertisements on public documentation and landing pages of this website. Google and its advertising partners use cookies (such as the Google DoubleClick cookie) to serve relevant ads based on prior visits to this site or other sites on the Internet.
               </p>
               <p>
-                <strong>Personalized Ads Opt-Out:</strong> Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>. You may also opt out of third-party vendor cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Read the full <a href="privacy.html" style="color: #60a5fa;">Privacy Policy</a> and <a href="terms.html" style="color: #60a5fa;">Terms of Service</a>.
+                <strong>Personalized Ads Opt-Out:</strong> Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Read the full <a href="privacy.html" style="color: #60a5fa;">Privacy Policy</a> and <a href="terms.html" style="color: #60a5fa;">Terms of Service</a>.
               </p>
               <p>
-                <strong>Local Browser Storage:</strong> PDFGod utilizes browser <code>localStorage</code> strictly to persist non-identifiable user preferences, such as selected layout column counts, recent signature slots, and custom layer templates. No tracking or telemetry cookies are generated by PDFGod itself.
+                <strong>Local Browser Storage:</strong> PDFGod utilizes browser <code>localStorage</code> strictly to persist non-identifiable preferences, such as selected layout column counts, recent signature slots, and custom layer templates. No tracking or telemetry cookies are generated by PDFGod itself.
               </p>
 
               <div class="landing-footer">
                 <p style="margin-bottom: 8px;">
-                  <a href="index.html">PDF Editor Home</a> &bull;
-                  <a href="guide.html">Tutorials &amp; User Guide</a> &bull;
-                  <a href="guide-thai-pdf.html">Thai PDF Guide</a> &bull;
-                  <a href="guide-pdf-to-excel.html">PDF to Excel Guide</a> &bull;
-                  <a href="guide-pdf-security.html">Redaction &amp; Encryption</a> &bull;
-                  <a href="changelog.html">Changelog</a> &bull;
+                  <a href="index.html">Home</a> &bull;
+                  <a href="articles.html">Knowledge Base</a> &bull;
+                  <a href="guide.html">User Guide</a> &bull;
+                  <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+                  <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+                  <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+                  <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+                  <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+                  <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+                  <a href="guide-pdf-security.html">Security</a> &bull;
+                  <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+                  <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a>
+                </p>
+                <p style="margin-bottom: 8px;">
+                  <a href="changelog.html">Changelog (v1–v18)</a> &bull;
                   <a href="about.html">About</a> &bull;
                   <a href="contact.html">Contact</a> &bull;
-                  <a href="privacy.html">Privacy</a> &bull;
-                  <a href="terms.html">Terms</a> &bull;
+                  <a href="privacy.html">Privacy Policy</a> &bull;
+                  <a href="terms.html">Terms of Service</a> &bull;
                   <a href="atom.xml">Atom Feed</a>
                 </p>
                 <p>

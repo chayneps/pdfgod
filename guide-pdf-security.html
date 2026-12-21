@@ -7,46 +7,22 @@
   <link rel="canonical" href="https://chayneps.github.io/guide-pdf-security.html">
   <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
   <meta name="google-adsense-account" content="ca-pub-2755334129768775">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775"
-       crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
   <title>True PDF Stream Redaction &amp; AES-256 Encryption vs. Cloud Uploads — PDFGod v18</title>
-  <meta name="description" content="Learn why drawing black rectangles over text fails to protect sensitive PDF data, how PDFGod removes underlying BT...ET content stream operators, and how client-side 256-bit AES encryption secures PDFs.">
+  <meta name="description" content="Complete technical guide on PDF redaction and encryption: why black overlay rectangles leak copyable text, stripping BT...ET operators inside content streams and Form XObjects, RC4 vs. AES-256 revision comparison, and a 5-point post-redaction audit checklist.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
-  <style>
-    :root { --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --bg-app: #0f172a; --bg-surface: #1e293b; --text-light: #f8fafc; --text-muted: #94a3b8; --primary: #3b82f6; --primary-hover: #2563eb; --border-dark: #334155; --radius-sm: 6px; --radius-md: 10px; }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font-sans); background-color: var(--bg-app); color: var(--text-light); line-height: 1.75; -webkit-font-smoothing: antialiased; }
-    .site-header { background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid var(--border-dark); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
-    .header-inner { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand-logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.15rem; color: var(--text-light); text-decoration: none; }
-    .brand-logo svg { width: 26px; height: 26px; color: var(--primary); }
-    .brand-version { font-size: 0.75rem; font-weight: 700; padding: 1px 7px; background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border-radius: 4px; border: 1px solid rgba(139, 92, 246, 0.4); }
-    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .site-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.86rem; font-weight: 500; padding: 6px 10px; border-radius: var(--radius-sm); }
-    .site-nav a:hover, .site-nav a.active { color: var(--text-light); background: var(--bg-surface); }
-    .site-nav a.btn-launch { background: var(--primary); color: #fff; font-weight: 600; }
-    .site-nav a.btn-launch:hover { background: var(--primary-hover); }
-    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
-    .article-header { margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px solid var(--border-dark); }
-    .article-meta { font-size: 0.85rem; color: #93c5fd; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
-    .article-header h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 14px; color: #fff; }
-    .article-header p { font-size: 1.05rem; color: var(--text-muted); }
-    .article-section { background: var(--bg-surface); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 28px 32px; margin-bottom: 26px; }
-    .article-section h2 { font-size: 1.35rem; color: #60a5fa; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-dark); }
-    .article-section h3 { font-size: 1.08rem; color: #e2e8f0; margin: 18px 0 8px; }
-    .article-section p { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 14px; }
-    .article-section ul, .article-section ol { margin: 10px 0 16px 22px; color: #cbd5e1; font-size: 0.95rem; }
-    .article-section li { margin-bottom: 8px; }
-    .figure-box { margin: 22px 0; background: #0f172a; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); overflow: hidden; }
-    .figure-box img { width: 100%; height: auto; display: block; }
-    .figure-caption { padding: 10px 14px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-dark); }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85em; background: #0f172a; border: 1px solid var(--border-dark); padding: 2px 6px; border-radius: 4px; color: #93c5fd; }
-    .ad-box { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 16px; margin: 26px 0; text-align: center; }
-    .ad-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
-    .site-footer { border-top: 1px solid var(--border-dark); padding: 32px 20px; text-align: center; color: var(--text-muted); font-size: 0.88rem; background: #0b1120; }
-    .site-footer a { color: #60a5fa; text-decoration: none; }
-    .site-footer a:hover { text-decoration: underline; }
-  </style>
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "True PDF Stream Redaction & AES-256 Encryption vs. Cloud Upload Risks",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" },
+    "datePublished": "2026-11-18",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://chayneps.github.io/guide-pdf-security.html"
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -57,11 +33,12 @@
         <span class="brand-version">v18</span>
       </a>
       <nav class="site-nav" aria-label="Main Navigation">
-        <a href="index.html" class="btn-launch">Launch PDF Editor</a>
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html">Knowledge Base</a>
         <a href="guide.html">User Guide</a>
         <a href="guide-thai-pdf.html">Thai PDF</a>
         <a href="guide-pdf-to-excel.html">PDF to Excel</a>
-        <a href="guide-pdf-security.html" class="active">Redaction &amp; AES</a>
+        <a href="guide-pdf-security.html" class="active">Security</a>
         <a href="changelog.html">Changelog</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
@@ -70,21 +47,45 @@
   </header>
 
   <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="articles.html">Knowledge Base</a> <span>/</span> <span>Redaction &amp; Encryption</span>
+    </nav>
+
     <header class="article-header">
-      <div class="article-meta">Engineering Deep Dive &bull; Privacy &amp; Security</div>
+      <div class="article-meta">Engineering Deep Dive &bull; Privacy &amp; Cryptography</div>
       <h1>True PDF Stream Redaction &amp; AES-256 Encryption vs. Cloud Upload Risks</h1>
-      <p>Understanding why visual black rectangles leak sensitive text, how stream-level token redaction strips confidential strings cleanly, and how client-side 256-bit AES works.</p>
+      <p>Why drawing black rectangles over confidential PDF numbers fails security audits, how PDFGod strips underlying <code>BT...ET</code> content-stream operators, how PDF encryption revisions compare, and how to verify redacted documents before sharing.</p>
+      <div class="byline">Authored by <strong>Chayne P.S.</strong> &bull; Modules: <code>js/pdf-engine.js</code>, <code>vendor/pdf-lib-encrypt.js</code> &bull; Updated December 20, 2026</div>
     </header>
 
     <section class="article-section">
-      <h2>1. The Hidden Danger of Cloud PDF Editors</h2>
-      <p>Many free online PDF editors operate on a client-server upload model: as soon as you drop a tax return, medical Explanation of Benefits (EOB), passport scan, or bank statement onto the webpage, your browser transmits the unencrypted PDF over the network to remote cloud servers. Even services promising automatic deletion create a third-party data-exposure surface outside your control.</p>
-      <p>PDFGod was architected strictly as a <strong>zero-server browser application</strong>. Every parsing step (<code>PDF.js</code>), vector edit (<code>PDF-Lib</code>), and cryptographic operation occurs exclusively inside your device's local RAM.</p>
+      <h2>1. Why Visual Black Boxes Leak Sensitive Information</h2>
+      <p>High-profile legal filings, government disclosures, and corporate financial releases have repeatedly leaked redacted Social Security numbers, salaries, and client names because an editor drew a black filled rectangle on top of the text instead of deleting the text object itself. In the PDF graphics painter's model, objects are rendered sequentially onto a page canvas like layers of paint:</p>
+      <pre><code>BT
+  /F1 10 Tf
+  1 0 0 1 72 640 Tm
+  (Account Number: 4820-9104-7731) Tj
+ET
+0 0 0 rg
+72 636 185 14 re f   % Visual black rectangle drawn ON TOP of the text</code></pre>
+      <p>Although the black fill hides the characters visually on screen and on paper, the ASCII string <code>4820-9104-7731</code> remains completely intact inside the PDF byte stream. Anyone opening the file in a browser or running <code>pdftotext</code> can select beneath the box, copy the concealed value, or index it automatically with search tools.</p>
 
       <figure class="figure-box">
         <img src="docs/screenshots/03-marquee-text-and-lines.png" alt="Selecting and batch-redacting text spans and vector lines with marquee rectangle in PDFGod">
-        <div class="figure-caption">Selecting existing text lines and vector divider rules simultaneously using PDFGod's Marquee Multi-Selection &amp; Spatial Grid engine.</div>
+        <div class="figure-caption">PDFGod's Marquee Multi-Selection &amp; Spatial Grid engine targets underlying text runs and vector divider rules directly inside the PDF structure.</div>
       </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>2. How Stream-Level Token Stripping Works Inside PDFGod</h2>
+      <p>When a user removes or edits existing PDF text using the <strong>Select text</strong> (<kbd>E</kbd>) tool or the Multi-Page Batch Group Editor, PDFGod performs structural removal rather than passive visual covering:</p>
+      <ol>
+        <li><strong>Content Stream Inflation:</strong> PDFGod decodes FlateDecode-compressed page content streams (and nested Form XObject sub-streams invoked via <code>Do</code> operators, where corporate headers and invoices frequently live).</li>
+        <li><strong>Tokenizing <code>BT ... ET</code> Blocks:</strong> The stream parser tracks the active text matrix (<code>Tm</code>, <code>Td</code>, <code>TD</code>, <code>T*</code>), graphics state matrix stack (<code>q</code> / <code>Q</code> / <code>cm</code>), and string painting operators (<code>Tj</code>, <code>TJ</code>, <code>'</code>, <code>"</code>).</li>
+        <li><strong>Selective Operator Excision:</strong> Only text spans whose transformed bounding boxes intersect the targeted edit/redaction zone are excised from the stream. Surrounding paragraphs, vector tables, embedded logos, and unrelated glyphs stay untouched and preserve full vector sharpness.</li>
+        <li><strong>Recompression &amp; Clean Serialization:</strong> Modified streams are serialized cleanly back through <code>PDF-Lib</code> so the deleted characters do not exist anywhere inside the exported binary bytes.</li>
+      </ol>
+      <div class="callout callout-warn"><strong>Important Distinction:</strong> Drawing an opaque <strong>Whiteout (<kbd>R</kbd>)</strong> or <strong>Blackout</strong> rectangle is ideal for covering scanned raster images, stamps, or empty visual artifacts. For born-digital selectable text, always delete or replace the underlying span with <strong>Select text (<kbd>E</kbd>)</strong> (or combine both) and run the verification checklist below before distributing sensitive files.</div>
     </section>
 
     <div class="ad-box">
@@ -99,35 +100,91 @@
     </div>
 
     <section class="article-section">
-      <h2>2. Visual Masking vs. True PDF Stream Redaction</h2>
-      <p>A common security mistake when censoring PDF documents is placing a black box overlay on top of a Social Security number or salary figure. Visually, the text appears hidden—but in the underlying PDF content stream, the original glyph operators (<code>BT ... (123-45-6789) Tj ... ET</code>) remain intact underneath the black box and can still be highlighted, copied, or extracted by scripts.</p>
-      <h3>How PDFGod Strips Redacted Text from Content Streams</h3>
-      <ul>
-        <li><strong>Using Select Text (<code>E</code>) / Batch Redaction:</strong> When you select existing PDF text spans or use Batch Group Editing to remove or replace lines, PDFGod parses and rewrites the page's uncompressed PDF content stream tokens (including nested XObject Form streams) to remove the original text drawing operators before exporting—so redacted text is physically gone from the output PDF bytes.</li>
-        <li><strong>Flattening Visual Regions:</strong> For visual form masking, whiteout/blackout blocks clean up underlying form layout artifacts while preserving vector crispness everywhere else on the page.</li>
-      </ul>
+      <h2>3. PDF Encryption Standards Comparison: RC4 vs. AES-256</h2>
+      <p>Over thirty years of ISO 32000 revisions, PDF encryption evolved from weak legacy ciphers to modern 256-bit AES. Understanding the differences clarifies why PDFGod standardizes on <strong>AES-256 (Revision 6)</strong> for exported password-protected documents:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Standard / Revision</th>
+              <th>PDF Version</th>
+              <th>Cipher &amp; Key Size</th>
+              <th>Key Derivation</th>
+              <th>Modern Security Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>V1 / R2</td><td>PDF 1.1–1.3</td><td>40-bit RC4</td><td>MD5 (single pass)</td><td>Broken — brute-forced in seconds</td></tr>
+            <tr><td>V2 / R3</td><td>PDF 1.4–1.5</td><td>128-bit RC4</td><td>MD5 (50 rounds)</td><td>Deprecated — vulnerable to known biases</td></tr>
+            <tr><td>V4 / R4</td><td>PDF 1.6</td><td>128-bit AES</td><td>MD5 (50 rounds)</td><td>Legacy — acceptable only for old readers</td></tr>
+            <tr><td>V5 / R5</td><td>PDF 1.7 Ext. 3</td><td>256-bit AES</td><td>SHA-256</td><td>Superseded by R6 (minor KDF flaw)</td></tr>
+            <tr><td><strong>V5 / R6 (PDFGod)</strong></td><td><strong>PDF 2.0 / ISO 32000-2</strong></td><td><strong>256-bit AES-CBC</strong></td><td><strong>Iterated SHA-256/384/512</strong></td><td><strong>Strong — current industry standard</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h2>3. Client-Side 256-Bit AES Encryption &amp; Permission Unlocking</h2>
-      <p>Introduced in v15 and refined through v18, PDFGod integrates client-side cryptographic handlers (<code>pdf-lib-encrypt</code> + Web Crypto) directly inside your browser:</p>
+      <h3>User Password vs. Owner Password Permissions</h3>
+      <p>PDF files support two independent passwords:</p>
       <ul>
-        <li><strong>Password-Protected Opening:</strong> Encrypted PDFs are unlocked locally in memory only after you enter the document password. Owner permission flags blocking printing or copying can also be unlocked for documents you authorize.</li>
-        <li><strong>AES-256 Locking on Export:</strong> Click the lock icon in the top header—or choose a password inside the <strong>Save As...</strong> dialog—to seal exported PDFs with 256-bit AES encryption prior to writing the bytes directly to disk.</li>
+        <li><strong>User (Open) Password:</strong> Required to decrypt and view document content at all. Without it, streams and metadata remain unreadable ciphertext.</li>
+        <li><strong>Owner (Permissions) Password:</strong> Restricts printing, text copying, or commenting flags inside cooperative viewers. Because a PDF with an empty User Password must still be decryptable by any viewer without prompting, owner-only restrictions are soft UI hints rather than strong confidentiality guarantees. Setting a strong User Password via PDFGod's header Lock icon or <strong>Save As...</strong> dialog applies genuine AES-256 stream encryption.</li>
       </ul>
+    </section>
+
+    <section class="article-section">
+      <h2>4. Cloud Upload Exposure vs. Local Browser Processing</h2>
+      <p>Traditional web PDF editors upload unencrypted tax statements, contracts, and payroll documents across HTTPS to third-party servers running backend tools. Even honest cloud providers face log retention mistakes, misconfigured object buckets, cached temporary disks, or compliance jurisdiction conflicts. PDFGod eliminates network exposure entirely: <code>PDF.js</code>, <code>PDF-Lib</code>, and <code>pdf-lib-encrypt</code> execute 100% inside local browser RAM with zero document uploads.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>5. Five-Point Post-Redaction Verification Checklist</h2>
+      <p>Before emailing or publishing any redacted PDF document, perform these five quick checks on the exported file:</p>
+      <ol>
+        <li><strong>Test Global Search (<kbd>Ctrl+F</kbd> / <kbd>Cmd+F</kbd>):</strong> Search the exported PDF for the exact redacted words, last four digits of account numbers, and names. Confirm zero matches remain.</li>
+        <li><strong>Attempt Drag-Selection:</strong> Click and drag across every redacted box in a separate PDF viewer (Preview, Acrobat, Chrome) and paste into a plain text editor to confirm no hidden text sits behind the box.</li>
+        <li><strong>Inspect Document Properties &amp; Filename:</strong> Ensure the file title, filename, and metadata do not accidentally contain the sensitive person's name or account identifier.</li>
+        <li><strong>Verify Hidden Annotations / Layers:</strong> Re-open the exported PDF in PDFGod's <strong>Layers</strong> tab to confirm no draft notes or commented text boxes remain attached.</li>
+        <li><strong>Double-Check Encrypted Open Flow:</strong> If AES-256 password protection was applied, close the tab and reopen the saved file to confirm the viewer prompts for the password immediately (and share the password over a separate channel such as phone/SMS rather than the same email).</li>
+      </ol>
+      <h3>Choosing Strong Passwords for AES-256 Protected PDFs</h3>
+      <p>Strong AES-256 encryption protects a PDF only as well as the entropy of the chosen password. Avoid dictionary words, birthdates, invoice numbers, or shared company acronyms. Prefer a four-to-five-word random passphrase (18+ characters) generated by a password manager. When distributing a locked PDF externally, transmit the file via email or portal and communicate the unlock passphrase over an independent channel such as a phone call or encrypted messaging app.</p>
+      <h3>Common Redaction Mistakes to Avoid</h3>
+      <ul>
+        <li><strong>Leaving Duplicate Values in Headers or Footers:</strong> Policy numbers and patient IDs frequently repeat on every page inside small footer text. Use <strong>Match Across Pages</strong> in the Batch Group Editor to inspect and strip repeated values across the entire document.</li>
+        <li><strong>Forgetting Embedded Image Scans:</strong> If a logo or scanned check image contains a handwritten account number, stream text deletion cannot remove pixels inside the raster bitmap — draw an opaque <strong>Blackout</strong> block or mask the image before distributing.</li>
+      </ul>
+    </section>
+
+    <section class="related-guides">
+      <h2>Related Engineering Guides</h2>
+      <div class="related-grid">
+        <a href="guide-hipaa-gdpr-local-pdf.html" class="guide-card"><div class="guide-card-tag">Compliance</div><h3>HIPAA, GDPR &amp; Zero-Upload PDFs</h3><p>How to audit zero outbound network packets in Chrome DevTools.</p></a>
+        <a href="guide-batch-pdf-headers.html" class="guide-card"><div class="guide-card-tag">Automation</div><h3>Batch Multi-Page Redaction</h3><p>Removing confidential disclaimers or headers across 50+ pages at once.</p></a>
+        <a href="guide-sign-pdf-online.html" class="guide-card"><div class="guide-card-tag">Signing</div><h3>Private Contract Signing</h3><p>Applying signatures locally without sending agreements to cloud services.</p></a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p style="margin-bottom: 10px;">
-      <a href="index.html">PDF Editor Home</a> &bull;
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
       <a href="guide.html">User Guide</a> &bull;
-      <a href="guide-thai-pdf.html">Thai PDF Guide</a> &bull;
-      <a href="guide-pdf-to-excel.html">PDF to Excel Guide</a> &bull;
-      <a href="guide-pdf-security.html">Redaction &amp; AES</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
       <a href="changelog.html">Changelog</a> &bull;
       <a href="about.html">About</a> &bull;
       <a href="contact.html">Contact</a> &bull;
       <a href="privacy.html">Privacy</a> &bull;
-      <a href="terms.html">Terms</a>
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
     </p>
     <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
   </footer>

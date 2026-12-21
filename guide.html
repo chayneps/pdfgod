@@ -7,270 +7,38 @@
   <link rel="canonical" href="https://chayneps.github.io/guide.html">
   <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
   <meta name="google-adsense-account" content="ca-pub-2755334129768775">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775"
-       crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
   <title>Tutorials &amp; Complete User Guide — PDFGod v18 In-Browser PDF Editor</title>
-  <meta name="description" content="Complete step-by-step tutorials and technical documentation for PDFGod: in-place PDF text editing, multi-page batch header updates, digital signatures, AES-256 encryption, Thai Sarabun typography, and PDF-to-Excel table extraction.">
+  <meta name="description" content="Complete step-by-step illustrated user manual for PDFGod v18: in-place PDF text editing, multi-page batch header updates, digital signatures, AES-256 encryption, Thai Sarabun typography, page organization, direct disk overwrite, and PDF-to-Excel export.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --bg-app: #0f172a;
-      --bg-surface: #1e293b;
-      --bg-card: #162032;
-      --text-light: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent: #8b5cf6;
-      --success: #10b981;
-      --border-dark: #334155;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-app);
-      color: var(--text-light);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    .site-header {
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid var(--border-dark);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-    }
-    .header-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text-light);
-      text-decoration: none;
-    }
-    .brand-logo svg { width: 26px; height: 26px; color: var(--primary); }
-    .brand-version {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 1px 7px;
-      background: rgba(139, 92, 246, 0.2);
-      color: #c4b5fd;
-      border-radius: 4px;
-      border: 1px solid rgba(139, 92, 246, 0.4);
-    }
-    .site-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .site-nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      transition: all 0.15s ease;
-    }
-    .site-nav a:hover, .site-nav a.active {
-      color: var(--text-light);
-      background: var(--bg-surface);
-    }
-    .site-nav a.btn-launch {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-    }
-    .site-nav a.btn-launch:hover { background: var(--primary-hover); }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
-    }
-    .page-hero {
-      margin-bottom: 36px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border-dark);
-    }
-    .page-hero h1 {
-      font-size: 2.1rem;
-      line-height: 1.25;
-      margin-bottom: 12px;
-      color: #fff;
-    }
-    .page-hero p {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 760px;
-    }
-    .toc-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      padding: 22px 26px;
-      margin-bottom: 36px;
-    }
-    .toc-box h2 {
-      font-size: 1.05rem;
-      color: #60a5fa;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .toc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 8px 20px;
-      list-style: none;
-    }
-    .toc-grid a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 0.92rem;
-    }
-    .toc-grid a:hover { color: #60a5fa; text-decoration: underline; }
-
-    .guide-article {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      padding: 28px 32px;
-      margin-bottom: 28px;
-    }
-    .guide-article h2 {
-      font-size: 1.4rem;
-      color: #60a5fa;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-dark);
-    }
-    .guide-article h3 {
-      font-size: 1.1rem;
-      color: #e2e8f0;
-      margin: 20px 0 8px;
-    }
-    .guide-article p {
-      color: #cbd5e1;
-      font-size: 0.96rem;
-      margin-bottom: 14px;
-    }
-    .guide-article ul, .guide-article ol {
-      margin: 10px 0 16px 22px;
-      color: #cbd5e1;
-      font-size: 0.95rem;
-    }
-    .guide-article li { margin-bottom: 8px; }
-    .callout {
-      background: rgba(59, 130, 246, 0.1);
-      border-left: 4px solid var(--primary);
-      padding: 14px 18px;
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      margin: 16px 0;
-      font-size: 0.92rem;
-      color: #e2e8f0;
-    }
-    kbd, code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85em;
-      background: #0f172a;
-      border: 1px solid var(--border-dark);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #93c5fd;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.92rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border-dark);
-    }
-    th {
-      background: rgba(15, 23, 42, 0.6);
-      color: #93c5fd;
-      font-weight: 600;
-    }
-    .site-footer {
-      border-top: 1px solid var(--border-dark);
-      padding: 32px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      background: #0b1120;
-    }
-    .site-footer a { color: #60a5fa; text-decoration: none; }
-    .site-footer a:hover { text-decoration: underline; }
-    .figure-box {
-      margin: 20px 0 6px;
-      background: #0f172a;
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-    }
-    .figure-box img { width: 100%; height: auto; display: block; }
-    .figure-caption {
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-dark);
-    }
-    .ad-box {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin: 28px 0;
-      text-align: center;
-    }
-    .ad-label {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PDFGod v18 Complete User Guide & Illustrated Workflow Tutorials",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" },
+    "datePublished": "2026-11-13",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://chayneps.github.io/guide.html"
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-logo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <path d="M10 13l2 2 4-4"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l2 2 4-4"/></svg>
         <span>PDFGod</span>
         <span class="brand-version">v18</span>
       </a>
       <nav class="site-nav" aria-label="Main Navigation">
-        <a href="index.html" class="btn-launch">Launch PDF Editor</a>
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html">Knowledge Base</a>
         <a href="guide.html" class="active">User Guide</a>
         <a href="guide-thai-pdf.html">Thai PDF</a>
         <a href="guide-pdf-to-excel.html">PDF to Excel</a>
-        <a href="guide-pdf-security.html">Redaction &amp; AES</a>
+        <a href="guide-pdf-security.html">Security</a>
         <a href="changelog.html">Changelog</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
@@ -279,10 +47,16 @@
   </header>
 
   <main class="container">
-    <div class="page-hero">
-      <h1>PDFGod User Guide &amp; Workflow Tutorials</h1>
-      <p>Comprehensive documentation for editing PDF text in place, batch-updating multi-page headers, applying digital signatures, redacting confidential records, working with Thai Sarabun typography, and exporting PDF tables to Excel.</p>
-    </div>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <span>User Guide</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">Illustrated Manual &bull; Updated December 20, 2026</div>
+      <h1>PDFGod v18 User Guide &amp; Workflow Tutorials</h1>
+      <p>Comprehensive step-by-step documentation for editing PDF text in place, batch-updating multi-page headers, applying digital signatures, redacting confidential records, working with Thai Sarabun typography, organizing pages, saving directly to disk, and exporting PDF tables to Excel.</p>
+      <div class="byline">Authored by <strong>Chayne P.S.</strong> &bull; Covers both the modular web edition and offline <code>pdfgod.html</code></div>
+    </header>
 
     <div class="toc-box">
       <h2>Table of Contents</h2>
@@ -294,80 +68,72 @@
         <li><a href="#tutorial-5">5. Converting PDF Tables to Excel (.xlsx)</a></li>
         <li><a href="#tutorial-6">6. Thai Typography, Sarabun Fonts &amp; พ.ศ. Dates</a></li>
         <li><a href="#tutorial-7">7. Client-Side AES-256 Password Encryption</a></li>
-        <li><a href="#tutorial-8">8. Direct File Overwriting &amp; Page Management</a></li>
-        <li><a href="#shortcuts">9. Complete Keyboard Shortcuts Reference</a></li>
+        <li><a href="#tutorial-8">8. Direct Disk Overwrite &amp; Page Management</a></li>
+        <li><a href="#troubleshooting">9. Troubleshooting Common PDF Issues</a></li>
+        <li><a href="#shortcuts">10. Complete Keyboard Shortcuts Reference</a></li>
       </ul>
     </div>
 
     <article class="guide-article" id="tutorial-1">
       <h2>1. In-Place PDF Text Editing &amp; Precision Alignment</h2>
-      <p>One of the most common frustrations with standard PDF viewers is that existing text is locked inside static content streams. PDFGod solves this by extracting the underlying PDF text matrix—including exact X/Y coordinates, font family, point size, and character spacing—and converting clicked text spans into live, editable vector fields.</p>
-      <h3>Step-by-Step Workflow</h3>
+      <p>Standard PDF viewers lock existing text inside static content streams. PDFGod parses the underlying PDF text matrix — exact X/Y coordinates, font family, point size, and character spacing — and converts clicked text spans into live, editable vector fields directly over the page canvas.</p>
       <ol>
-        <li><strong>Activate the Select Text Tool:</strong> Click the <strong>Select text</strong> button in the top toolbar or press <kbd>E</kbd> on your keyboard.</li>
-        <li><strong>Click Any Existing Text Line:</strong> Hover over any paragraph, invoice number, or heading in your PDF. Clicking a text line automatically places a clean cover mask over the original PDF glyph run and overlays an interactive text box matching the original typography.</li>
-        <li><strong>Two-Stage Selection Model:</strong>
-          <ul>
-            <li><strong>First Click (Box-Selection Mode):</strong> Selects the bounding box (indicated by a dashed blue outline). In this mode, you can drag the element anywhere on the page or use the <kbd>Arrow Keys</kbd> to nudge the position by 5px (or <kbd>Shift</kbd> + <kbd>Arrow Keys</kbd> for 1px micro-nudges).</li>
-            <li><strong>Second Click (Character-Editing Mode):</strong> Places the blinking text caret inside the text box (indicated by a solid blue outline) so you can type, delete, or paste text naturally.</li>
-          </ul>
-        </li>
-        <li><strong>Center on Page &amp; Multi-Select Alignment:</strong> Hold <kbd>Shift</kbd> and click multiple text elements (or drag a marquee selection box around them) to align them along their left, center, or right edges, or click <strong>Center on Page</strong> to mathematically center a heading across the full page width.</li>
+        <li><strong>Activate Select Text:</strong> Click the <strong>Select text</strong> toolbar icon or press <kbd>E</kbd>. If no local PDF is handy, click <strong>Try Sample PDF</strong> on the landing screen to open a realistic 1-page invoice instantly.</li>
+        <li><strong>Click Any Existing Text Line:</strong> Clicking an invoice date, title, or line item places a clean stream redaction / mask over the original glyph run and opens a matching editable text box.</li>
+        <li><strong>Two-Stage Selection Model:</strong> The first click selects the bounding box (dashed blue outline) so dragging or <kbd>Arrow Keys</kbd> (5px) / <kbd>Shift</kbd>+<kbd>Arrow Keys</kbd> (1px) reposition the whole field. The second click enters character-editing mode (solid blue outline) for typing or pasting.</li>
+        <li><strong>Center on Page &amp; Multi-Select Alignment:</strong> Hold <kbd>Shift</kbd> and click multiple text elements (or drag a marquee box) to align edges together, or click <strong>Center on Page</strong> in the Text Properties Bar to center a heading mathematically by its measured glyph width.</li>
       </ol>
-      <div class="callout">
-        <strong>Pro Tip:</strong> When PDFGod exports your document, edited text is embedded as genuine vector PDF font operators—not blurry rasterized screenshots—ensuring your text remains crisp at any zoom level and fully searchable.
-      </div>
+      <div class="callout"><strong>Deep Dive:</strong> For full technical details on affine text matrices (<code>Tm</code>), font substitution rules, and group nudging, read <a href="guide-edit-pdf-text.html">In-Place PDF Text Editing Explained</a>.</div>
       <figure class="figure-box">
         <img src="docs/screenshots/01-edit-text-and-center.png" alt="In-place PDF text editing and Center on Page alignment in PDFGod" loading="lazy">
-        <div class="figure-caption">Clicking original PDF text converts it to a live editable field while preserving font metrics and offering one-click Center on Page alignment.</div>
+        <div class="figure-caption">Clicking original PDF text converts it into a live editable field with font matching and one-click Center on Page alignment.</div>
       </figure>
     </article>
 
     <article class="guide-article" id="tutorial-2">
       <h2>2. Multi-Page Batch Header, Footer &amp; Disclaimer Editing</h2>
-      <p>When working with 50-page contracts, financial reports, or manuals, manually updating a recurring header, date, or revision number on every single page is tedious and error-prone. PDFGod includes a specialized <strong>Multi-Page Batch Group Editor</strong> with a real-time <strong>Visual Layout Preview</strong>.</p>
-      <h3>How to Batch-Edit Recurring Text Across All Pages</h3>
+      <p>Manually updating a recurring revision date, legal disclaimer, or company address across 50 pages is slow and error-prone. PDFGod includes a <strong>Multi-Page Batch Group Editor</strong> with an interactive <strong>Visual Layout Preview</strong> stage.</p>
       <ol>
-        <li>Select one or more text lines or vector divider lines on any page using the <strong>Select</strong> (<kbd>V</kbd>) or <strong>Select text</strong> (<kbd>E</kbd>) tool.</li>
-        <li>Click <strong>Match Across Pages</strong> in the floating Batch Bar. PDFGod scans the spatial coordinates and text patterns across every page in the document and highlights all matching occurrences.</li>
-        <li>Open the <strong>Visual Layout Preview</strong> modal to edit all matched pages simultaneously:
-          <ul>
-            <li>Modify text content, font family, font size, bolding, and color for each line in the group.</li>
-            <li>Adjust vertical line spacing and horizontal alignment visually before applying changes.</li>
-            <li>Save recurring header/footer blocks as <strong>Saved Snippets</strong> or <strong>Saved Layers</strong> in your browser's local storage so you can stamp them onto future PDF documents with one click.</li>
-          </ul>
-        </li>
+        <li>Select one or more text lines or vector divider lines on any page with <strong>Select</strong> (<kbd>V</kbd>) or <strong>Select text</strong> (<kbd>E</kbd>).</li>
+        <li>Click <strong>Match Across Pages</strong> in the floating Batch Bar to scan spatial coordinates and text patterns across the entire document.</li>
+        <li>Adjust wording, font family, size, color, vertical spacing, or horizontal centering inside the <strong>Visual Layout Preview</strong>, then click <strong>Apply to Pages</strong>.</li>
+        <li>Save recurring overlay blocks as <strong>Saved Layers</strong> or <strong>Saved Snippets</strong> inside browser <code>localStorage</code> for one-click stamping on future PDFs.</li>
       </ol>
+      <div class="callout"><strong>Deep Dive:</strong> See spatial tolerance rules and reusable overlay workflows in <a href="guide-batch-pdf-headers.html">Batch-Editing Headers &amp; Disclaimers Across Multi-Page PDFs</a>.</div>
       <figure class="figure-box">
-        <img src="docs/screenshots/02-match-across-pages-preview.png" alt="Batch editing recurring PDF headers with Visual Layout Preview" loading="lazy">
-        <div class="figure-caption">The Batch Group Editor's interactive Visual Layout Preview lets you fine-tune vertical spacing, alignment, and text across all matched pages simultaneously.</div>
+        <img src="docs/screenshots/02-match-across-pages-preview.png" alt="Multi-page batch header and disclaimer editor with visual layout preview" loading="lazy">
+        <div class="figure-caption">Visual Layout Preview allows precise relative line spacing and horizontal centering before applying changes across every matched page.</div>
+      </figure>
+      <figure class="figure-box">
+        <img src="docs/screenshots/10-saved-layers.png" alt="Saved Layers sidebar menu with hover preview in PDFGod" loading="lazy">
+        <div class="figure-caption">Saved Layers persist complex multi-element stamps and header blocks locally in the browser with hover previews.</div>
       </figure>
     </article>
 
     <article class="guide-article" id="tutorial-3">
       <h2>3. Multi-Slot Digital Signatures, Cursive Scripts &amp; Transparent Stamps</h2>
-      <p>Signing contracts, tax forms, and authorization letters requires clean, high-resolution signatures that preserve transparency over signature lines.</p>
-      <h3>Three Ways to Create Signatures in PDFGod</h3>
+      <p>Press <kbd>G</kbd> (or click the signature nib icon) to open the signature creator with three distinct signing workflows:</p>
       <ul>
-        <li><strong>Freehand Draw Mode (3 Saved Slots):</strong> Draw your signature smoothly using a mouse, trackpad, or stylus. PDFGod applies quadratic Bézier curve smoothing and lets you customize both ink color (black, navy blue, crimson) and stroke thickness. Up to 3 drawn signatures are automatically persisted in slots for instant reuse.</li>
-        <li><strong>Typed Cursive Signature Mode (3 Saved Slots + 4 Script Styles):</strong> Type your name and switch between four calligraphic script fonts (<em>Great Vibes</em>, <em>Dancing Script</em>, <em>Sacramento</em>, and <em>Alex Brush</em>). Each slot remembers your text, chosen script font, and ink color.</li>
-        <li><strong>Image / Company Seal Upload:</strong> Upload a PNG or JPEG image of your handwritten signature or official company stamp. Corner resize handles automatically lock aspect ratio so your signature never stretches or distorts.</li>
+        <li><strong>Freehand Draw Mode (3 Persistent Slots):</strong> Sketch signatures smoothly with quadratic Bézier curve smoothing, selectable ink color (black, navy blue, crimson), and stroke thickness controls.</li>
+        <li><strong>Typed Cursive Mode (3 Slots + 4 Script Styles):</strong> Type a full name or initials and choose among <em>Great Vibes</em>, <em>Dancing Script</em>, <em>Sacramento</em>, and <em>Alex Brush</em>.</li>
+        <li><strong>Upload Transparent PNG Seal / Stamp:</strong> Import a transparent PNG company chop, seal, or scanned handwritten signature. Corner resize handles automatically lock aspect ratio so artwork never distorts.</li>
       </ul>
+      <div class="callout"><strong>Deep Dive:</strong> Learn about ESIGN/UETA visual signatures and clean transparent PNG stamp preparation in <a href="guide-sign-pdf-online.html">Signing PDF Contracts Privately in Your Browser</a>.</div>
       <figure class="figure-box">
-        <img src="docs/screenshots/07-annotations-signatures-stamps.png" alt="Digital signatures, cursive typography, and reusable layer stamps in PDFGod" loading="lazy">
-        <div class="figure-caption">Inserting transparent signatures, callout annotations, and saved multi-element layer stamps onto a contract page.</div>
+        <img src="docs/screenshots/07-annotations-signatures-stamps.png" alt="Digital signatures, cursive scripts, and reusable layer stamps in PDFGod" loading="lazy">
+        <div class="figure-caption">Transparent drawn signatures, typed scripts, callouts, and approval stamps overlay cleanly on signature lines.</div>
       </figure>
     </article>
 
     <article class="guide-article" id="tutorial-4">
       <h2>4. True Stream Redaction vs. Whiteout &amp; Vector Annotations</h2>
-      <p>Protecting personally identifiable information (PII), account numbers, and medical records requires understanding the difference between visual masking and stream-level removal.</p>
+      <p>Covering sensitive account numbers or SSNs safely requires distinguishing visual masking from stream-level token deletion:</p>
       <ul>
-        <li><strong>Whiteout (<kbd>R</kbd>) &amp; Blackout Tools:</strong> Draw opaque rectangular blocks over regions of a page to visually obscure old stamps, logos, or form fields before placing new text on top.</li>
-        <li><strong>Stream-Level Text Redaction:</strong> When you edit or delete existing PDF text via the <strong>Select text</strong> tool or Batch Editor, PDFGod rewrites the underlying PDF content stream operators (<code>BT ... ET</code>) to strip the original text strings so hidden text cannot be copied or extracted from the exported file.</li>
-        <li><strong>Shapes, Arrows &amp; Checkmarks:</strong> Use the toolbar to insert vector rectangles, circles, straight lines, directional arrows, green checkmarks (<code>✓</code>), and red cross marks (<code>✗</code>) for form completion.</li>
+        <li><strong>Whiteout (<kbd>R</kbd>) &amp; Blackout Blocks:</strong> Draw opaque rectangles to cover logos, old form lines, or visual artifacts before placing fresh text above them.</li>
+        <li><strong>Stream-Level Text Redaction:</strong> Editing or deleting existing text via <strong>Select text</strong> (<kbd>E</kbd>) or the Batch Editor rewrites the underlying PDF content stream (<code>BT ... ET</code>) to strip the original characters so hidden text cannot be highlighted or extracted later.</li>
+        <li><strong>Shapes &amp; Form Fill Stamps:</strong> Add rectangles, ellipses, lines, arrows, green checkmarks (<code>✓</code>), and red crosses (<code>✗</code>) for quick form completion.</li>
       </ul>
-      <p>Read our deep dive: <a href="guide-pdf-security.html" style="color: #60a5fa;">True PDF Stream Redaction &amp; AES-256 Encryption vs. Cloud Upload Risks</a>.</p>
+      <div class="callout"><strong>Deep Dive:</strong> Read the post-redaction audit checklist and encryption comparison in <a href="guide-pdf-security.html">True PDF Stream Redaction &amp; AES-256 Encryption</a>.</div>
     </article>
 
     <div class="ad-box">
@@ -383,104 +149,114 @@
 
     <article class="guide-article" id="tutorial-5">
       <h2>5. Converting Multi-Page PDF Tables to Excel (.xlsx)</h2>
-      <p>Financial statements, invoices, and bank statements are frequently distributed as locked PDFs. PDFGod includes a built-in, zero-server <strong>Excel Workbook Exporter</strong> that reconstructs tabular layouts into native OpenXML (<code>.xlsx</code>) spreadsheets.</p>
-      <h3>How the PDF-to-Excel Engine Works</h3>
+      <p>PDFGod includes a zero-server OpenXML (<code>.xlsx</code>) spreadsheet exporter that reads vector grid lines and text baseline coordinates on every page — respecting in-editor edits and redactions automatically.</p>
       <ol>
-        <li>Open your PDF containing tables or financial schedules. (Any in-place text edits or whiteouts you make in the editor are respected during export!)</li>
-        <li>Click the dropdown arrow next to the <strong>Save</strong> button and select <strong>Export to Excel (.xlsx)</strong>.</li>
-        <li>PDFGod analyzes horizontal and vertical vector paths alongside text baseline coordinates across every page, clustering rows and columns into structured spreadsheet cells while preserving font weights, numeric alignments, and cell borders.</li>
+        <li>Open a PDF containing financial schedules, invoices, or bank statements (or test immediately with <strong>Try Sample PDF</strong>).</li>
+        <li>Open the dropdown arrow next to <strong>Save</strong> and choose <strong>Export to Excel (.xlsx)</strong>.</li>
+        <li>Save the generated workbook locally and open it in Microsoft Excel, Apple Numbers, LibreOffice Calc, or Google Sheets with live numeric cells and borders.</li>
       </ol>
-      <p>See the full technical breakdown: <a href="guide-pdf-to-excel.html" style="color: #60a5fa;">Extracting Financial PDF Tables to Excel (.xlsx) Locally</a>.</p>
+      <p>Full engineering breakdown: <a href="guide-pdf-to-excel.html">Extracting Financial PDF Tables to Excel (.xlsx) 100% Locally</a>.</p>
       <figure class="figure-box">
         <img src="docs/screenshots/08-export-excel-and-save.png" alt="Exporting PDF tables to OpenXML Excel workbook in PDFGod" loading="lazy">
-        <div class="figure-caption">Exporting financial PDF tables directly to native .xlsx spreadsheets with borders and numeric values intact.</div>
+        <div class="figure-caption">Exporting financial PDF tables directly to native .xlsx spreadsheets with borders and numeric values preserved.</div>
       </figure>
     </article>
 
     <article class="guide-article" id="tutorial-6">
       <h2>6. Authentic Thai Language Support (ภาษาไทย), Sarabun Fonts &amp; พ.ศ. Dates</h2>
-      <p>Standard PDF libraries frequently break Thai text due to three-level vertical glyph stacking (consonants, upper/lower vowels, and tone marks) and legacy Windows-874 Private Use Area (PUA) encodings. PDFGod v18 features a dedicated Thai typography engine:</p>
-      <ul>
-        <li><strong>Bundled Sarabun TrueType Fonts:</strong> Authentic Google Fonts <em>Sarabun Regular</em> and <em>Sarabun Bold</em> are embedded directly inside the application for 100% offline vector rendering.</li>
-        <li><strong>Zero Vertical Clipping:</strong> Automatic line-height expansion (<code>1.45</code>) ensures upper tone marks (ไม้เอก, ไม้โท, ไม้ตรี, ไม้จัตวา) and lower vowels (อุ, อู) are never clipped during editing or export.</li>
-        <li><strong>Legacy PUA &amp; Sara Am Normalization:</strong> Automatically converts legacy PUA codepoints (<code>\uF700–\uF71A</code>) and decomposed Sara Am sequences into standard Unicode so exported Thai PDFs can be searched and copy-pasted accurately.</li>
-        <li><strong>One-Click Buddhist Era Date Stamper (<code>📅 พ.ศ.</code>):</strong> Insert today's official Thai Buddhist Era date (e.g., <code>18 พฤศจิกายน 2569</code>) directly from the text properties bar.</li>
-      </ul>
-      <p>Read the full engineering article: <a href="guide-thai-pdf.html" style="color: #60a5fa;">Solving Thai PDF Typography, Stacked Tone Marks &amp; Windows-874 PUA</a>.</p>
+      <p>Thai documents use multi-level stacked vowels and tone marks plus legacy Windows-874 Private Use Area encodings that frequently clip or garble in generic editors. PDFGod embeds <strong>Sarabun Regular</strong> and <strong>Sarabun Bold</strong> TrueType fonts directly offline, normalizes PUA glyphs (<code>\uF700–\uF71A</code>), repairs shifted <code>/ToUnicode</code> CMaps, expands line-height to <code>1.45</code>, enables <code>Intl.Segmenter('th')</code> word selection, and includes a one-click Buddhist Era date stamper (<code>📅 พ.ศ.</code>).</p>
+      <p>Full engineering guide: <a href="guide-thai-pdf.html">Solving Thai PDF Typography, Stacked Tone Marks &amp; Windows-874 PUA</a>.</p>
       <figure class="figure-box">
         <img src="docs/screenshots/09-thai-language-support.png" alt="Thai Sarabun font editing and Buddhist Era date stamper in PDFGod" loading="lazy">
-        <div class="figure-caption">Clean Thai tone mark rendering, word segmentation, and one-click พ.ศ. date stamping inside PDFGod.</div>
+        <div class="figure-caption">Clean Thai tone mark stacking, word boundary selection, and one-click พ.ศ. date insertion inside PDFGod.</div>
       </figure>
     </article>
 
     <article class="guide-article" id="tutorial-7">
       <h2>7. Client-Side AES-256 Password Protection &amp; Unlocking</h2>
-      <p>Need to password-protect a sensitive PDF before emailing it, or remove a password from a PDF you already own?</p>
-      <ul>
-        <li><strong>Opening Encrypted PDFs:</strong> When you open a password-protected PDF, PDFGod prompts for the document password and unlocks the permissions in memory.</li>
-        <li><strong>Adding or Changing a Password:</strong> Click the <strong>Lock Icon</strong> in the top header (or use <strong>Save As...</strong>) to set, update, or remove a password. PDFGod encrypts the exported binary using 256-bit AES encryption entirely inside your browser.</li>
-      </ul>
+      <p>Open encrypted PDFs locally by entering the document password when prompted. Click the <strong>Lock Icon</strong> in the top header (or use <strong>Save As...</strong> / <kbd>Ctrl+Shift+S</kbd>) to apply, rotate, or remove 256-bit AES encryption before saving bytes to disk. All cryptographic work runs exclusively inside local browser memory.</p>
     </article>
 
     <article class="guide-article" id="tutorial-8">
       <h2>8. Direct In-Place File Overwriting &amp; Multi-Page Organization</h2>
-      <p>Starting in <strong>PDFGod v18</strong>, the editor integrates the modern W3C <strong>File System Access API</strong> on Chromium browsers (Google Chrome, Microsoft Edge, Brave, Opera):</p>
-      <ul>
-        <li><strong>Overwrite Existing Files Without Duplicate Numbers:</strong> When you open a PDF via <em>Choose PDF File</em> or drag-and-drop, PDFGod retains the active file handle. Clicking <strong>Save</strong> (<kbd>Ctrl+S</kbd>) and confirming <strong>"Yes, Replace"</strong> writes directly back to your original file on disk instead of creating <code>document (1).pdf</code>, <code>document (2).pdf</code> copies in your Downloads folder.</li>
-        <li><strong>Multi-Column Page Sorter (1, 2, or 3 Columns):</strong> Switch the main viewport between 1-column, 2-column, and 3-column grid views to drag-and-drop page ranges, rotate pages, insert blank pages, merge multiple PDF files, or extract selected pages into a separate PDF file.</li>
-      </ul>
+      <p>On Chromium browsers (Chrome, Edge, Brave, Opera), PDFGod v18 retains the active <code>FileSystemFileHandle</code> granted when opening or dragging a PDF. Clicking <strong>Save</strong> (<kbd>Ctrl+S</kbd>) and confirming <strong>Yes, Replace</strong> overwrites the exact file on disk instead of downloading numbered copies like <code>eob (37).pdf</code>. Switch between 1-, 2-, and 3-column views to drag-reorder page ranges, rotate pages with synchronized annotation matrices, merge external PDFs, or extract selected pages.</p>
+      <p>See deep dives: <a href="guide-organize-merge-split-pdf.html">Lossless PDF Page Management</a> and <a href="guide-filesystem-api-offline-pdf.html">File System Access API &amp; Offline HTML Architecture</a>.</p>
       <figure class="figure-box">
         <img src="docs/screenshots/05-multi-column-page-organizer.png" alt="Multi-column page organizer and drag-and-drop page range reordering in PDFGod" loading="lazy">
-        <div class="figure-caption">Switching between 1-, 2-, and 3-column grid views makes organizing, extracting, and rotating multi-page PDF ranges effortless.</div>
+        <div class="figure-caption">Switching between 1-, 2-, and 3-column layouts makes reordering, extracting, and merging multi-page PDFs effortless.</div>
       </figure>
     </article>
 
-    <article class="guide-article" id="shortcuts">
-      <h2>9. Complete Keyboard Shortcuts Reference</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><kbd>V</kbd></td><td>Select, Move &amp; Resize Tool</td></tr>
-          <tr><td><kbd>E</kbd></td><td>Select &amp; Edit Existing PDF Text Tool</td></tr>
-          <tr><td><kbd>T</kbd></td><td>Add New Text Box Tool</td></tr>
-          <tr><td><kbd>H</kbd></td><td>Hand / Pan Viewport Tool</td></tr>
-          <tr><td><kbd>Shift</kbd> + <kbd>H</kbd></td><td>Semi-Transparent Highlighter Tool</td></tr>
-          <tr><td><kbd>P</kbd></td><td>Freehand Pen Drawing Tool</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Whiteout / Redaction Block Tool</td></tr>
-          <tr><td><kbd>G</kbd></td><td>Open Digital Signature Modal</td></tr>
-          <tr><td><kbd>Arrow Keys</kbd></td><td>Nudge Selected Element(s) by 5px</td></tr>
-          <tr><td><kbd>Shift</kbd> + <kbd>Arrow Keys</kbd></td><td>Micro-Nudge Selected Element(s) by 1px</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>C</kbd> / <kbd>V</kbd> / <kbd>D</kbd></td><td>Copy / Paste / Duplicate Selected Annotation</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd></td><td>Undo / Redo Action</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>S</kbd></td><td>Save PDF (Direct Overwrite)</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td><td>Save As New PDF File</td></tr>
-          <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>P</kbd></td><td>Print PDF Document</td></tr>
-        </tbody>
-      </table>
+    <article class="guide-article" id="troubleshooting">
+      <h2>9. Troubleshooting Common PDF Editing Issues</h2>
+      <ul>
+        <li><strong>Scanned Image PDFs Do Not Respond to Select Text (<kbd>E</kbd>):</strong> Scanned paper PDFs store flat raster images with no text layer. Use the <strong>Add Text</strong> (<kbd>T</kbd>) and <strong>Whiteout</strong> (<kbd>R</kbd>) tools to annotate directly over scanned documents.</li>
+        <li><strong>Browser Downloads <code>file (1).pdf</code> Instead of Overwriting:</strong> Firefox and Safari do not yet support <code>FileSystemFileHandle.createWritable()</code>. Use Google Chrome or Microsoft Edge for native in-place disk replacement.</li>
+        <li><strong>Copied Thai Text Shows Boxes in External Viewers:</strong> Older PDFs created with non-Unicode Thai fonts rely on legacy PUA encodings. Re-exporting edited lines through PDFGod embeds Sarabun with canonical Unicode <code>/ToUnicode</code> mappings.</li>
+        <li><strong>Printing Clips Toolbars or Margins:</strong> Always click the header <strong>Print</strong> button or press <kbd>Ctrl+P</kbd> / <kbd>Cmd+P</kbd> so PDFGod isolates pages inside its dedicated high-DPI print container.</li>
+      </ul>
     </article>
+
+    <article class="guide-article" id="shortcuts">
+      <h2>10. Complete Keyboard Shortcuts Reference</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Shortcut</th><th>Tool / Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>V</kbd></td><td>Select, Move &amp; Resize Tool</td></tr>
+            <tr><td><kbd>E</kbd></td><td>Select &amp; Edit Existing PDF Text Tool</td></tr>
+            <tr><td><kbd>T</kbd></td><td>Add New Text Box Tool</td></tr>
+            <tr><td><kbd>H</kbd></td><td>Hand / Pan Viewport Tool</td></tr>
+            <tr><td><kbd>Shift</kbd> + <kbd>H</kbd></td><td>Semi-Transparent Highlighter Tool</td></tr>
+            <tr><td><kbd>P</kbd></td><td>Freehand Pen Drawing Tool</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Whiteout / Redaction Block Tool</td></tr>
+            <tr><td><kbd>G</kbd></td><td>Open Digital Signature Modal</td></tr>
+            <tr><td><kbd>Arrow Keys</kbd></td><td>Nudge Selected Element(s) by 5px</td></tr>
+            <tr><td><kbd>Shift</kbd> + <kbd>Arrow Keys</kbd></td><td>Micro-Nudge Selected Element(s) by 1px</td></tr>
+            <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>C</kbd> / <kbd>V</kbd> / <kbd>D</kbd></td><td>Copy / Paste / Duplicate Selected Annotation</td></tr>
+            <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd></td><td>Undo / Redo Action</td></tr>
+            <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>S</kbd></td><td>Save PDF (Direct Overwrite on Chromium)</td></tr>
+            <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td><td>Save As New PDF File</td></tr>
+            <tr><td><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>P</kbd></td><td>Print PDF Document</td></tr>
+            <tr><td><kbd>+</kbd> / <kbd>-</kbd></td><td>Zoom In / Zoom Out</td></tr>
+            <tr><td><kbd>?</kbd></td><td>Open Shortcuts Reference Modal</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <section class="related-guides">
+      <h2>Related Engineering Guides</h2>
+      <div class="related-grid">
+        <a href="guide-edit-pdf-text.html" class="guide-card"><div class="guide-card-tag">Vector Text</div><h3>In-Place PDF Text Matrices</h3><p>Affine text positioning, font matching, and width-based centering math.</p></a>
+        <a href="guide-filesystem-api-offline-pdf.html" class="guide-card"><div class="guide-card-tag">Web APIs</div><h3>Direct Save &amp; Offline HTML</h3><p>How FileSystemFileHandle overwrites files cleanly and powers offline bundles.</p></a>
+        <a href="guide-hipaa-gdpr-local-pdf.html" class="guide-card"><div class="guide-card-tag">Privacy</div><h3>Zero-Upload Workflows</h3><p>Verifying zero network uploads for medical, legal, and tax PDFs.</p></a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p style="margin-bottom: 10px;">
-      <a href="index.html">PDF Editor Home</a> &bull;
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
       <a href="guide.html">User Guide</a> &bull;
-      <a href="guide-thai-pdf.html">Thai PDF Guide</a> &bull;
-      <a href="guide-pdf-to-excel.html">PDF to Excel Guide</a> &bull;
-      <a href="guide-pdf-security.html">Redaction &amp; AES</a> &bull;
-      <a href="changelog.html">Changelog (v1–v18)</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
+      <a href="changelog.html">Changelog</a> &bull;
       <a href="about.html">About</a> &bull;
       <a href="contact.html">Contact</a> &bull;
       <a href="privacy.html">Privacy</a> &bull;
-      <a href="terms.html">Terms</a>
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
     </p>
-    <p>
-      PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.
-    </p>
+    <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
   </footer>
 </body>
 </html>

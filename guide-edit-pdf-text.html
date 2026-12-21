@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chayneps.github.io/guide-edit-pdf-text.html">
+  <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
+  <meta name="google-adsense-account" content="ca-pub-2755334129768775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
+  <title>In-Place PDF Text Editing: Text Matrices (Tm), Font Matching &amp; Alignment — PDFGod v18</title>
+  <meta name="description" content="How PDFGod turns static PDF glyph runs into live editable vector text fields using affine text transformation matrices, font matching heuristics, two-stage box vs. caret selection, arrow-key nudging, and exact width-based centering.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "In-Place PDF Text Editing Explained: Text Transformation Matrices, Font Matching & Precision Alignment",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://chayneps.github.io/guide-edit-pdf-text.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l2 2 4-4"/></svg>
+        <span>PDFGod</span>
+        <span class="brand-version">v18</span>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html">Knowledge Base</a>
+        <a href="guide.html">User Guide</a>
+        <a href="guide-thai-pdf.html">Thai PDF</a>
+        <a href="guide-pdf-to-excel.html">PDF to Excel</a>
+        <a href="guide-pdf-security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="articles.html">Knowledge Base</a> <span>/</span> <span>In-Place Text Editing</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">Engineering Deep Dive &bull; Vector Text &amp; Layout</div>
+      <h1>In-Place PDF Text Editing Explained: Text Transformation Matrices, Font Matching &amp; Alignment</h1>
+      <p>Why editing existing text inside a PDF is fundamentally different from editing a Word document — and how PDFGod reconstructs crisp, aligned, editable vector fields directly over any original line.</p>
+      <div class="byline">Authored by <strong>Chayne P.S.</strong> &bull; Modules: <code>js/pdf-engine.js</code>, <code>js/canvas-controller.js</code> &bull; December 20, 2026</div>
+    </header>
+
+    <section class="article-section">
+      <h2>1. Why PDFs Do Not Store Editable Paragraphs</h2>
+      <p>Word processors like Microsoft Word or Google Docs maintain a live flow-layout document model: deleting one word pulls every subsequent line leftward and wraps paragraphs automatically. PDF was engineered as a final-form print specification — essentially a frozen snapshot of where every ink glyph lands on paper.</p>
+      <p>Inside a PDF page content stream, there are no paragraphs, text boxes, or CSS margins. Instead, every line or word fragment is placed using a six-element affine transformation matrix (<code>Tm</code>) expressed in typographic points (72 points per inch):</p>
+      <pre><code>[ a   b   0 ]
+[ c   d   0 ]   where (e, f) = baseline origin (X, Y) from bottom-left corner
+[ e   f   1 ]   and sqrt(a² + b²) ≈ horizontal scale / font size</code></pre>
+      <p>To make an existing line editable in place without disturbing surrounding borders, logos, or columns, PDFGod extracts the exact rendered baseline origin <code>(e, f)</code>, computes the vertical inversion from PDF's bottom-left coordinate system into DOM top-left coordinates (<code>yDOM = pageHeight - yPDF</code>), estimates the true point size, and maps the underlying PDF font name onto the closest compatible font family.</p>
+
+      <figure class="figure-box">
+        <img src="docs/screenshots/01-edit-text-and-center.png" alt="In-place PDF text editing and Center on Page alignment in PDFGod">
+        <div class="figure-caption">Clicking an existing heading activates in-place editing while preserving original position, font weight, and color — with one-click Center on Page alignment.</div>
+      </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>2. Font Matching, Weight Detection &amp; PDF Export Substitution</h2>
+      <p>PDF generators embed font subsets using PostScript names such as <code>ABCDEF+Helvetica-Bold</code>, <code>BCDFEE+Calibri,Bold</code>, or <code>NimbusRomNo9L-Medi</code>. Notice the six-letter random prefix (<code>ABCDEF+</code>) added whenever a generator subsets only the characters used on a page.</p>
+      <p>PDFGod strips subset prefixes and inspects font descriptors and name tokens to pick the nearest faithful style:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Extracted PDF Font Pattern</th>
+              <th>Matched Editor Font</th>
+              <th>Exported PDF Vector Font</th>
+              <th>Style Handling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Helvetica</code>, <code>Arial</code>, <code>Inter</code>, <code>Roboto</code></td><td>Helvetica / Arial</td><td>Standard <code>Helvetica</code> / <code>HelveticaBold</code></td><td>Bold/Regular detected from name &amp; weight</td></tr>
+            <tr><td><code>Times</code>, <code>Georgia</code>, <code>Garamond</code>, <code>Cambria</code></td><td>Times New Roman</td><td>Standard <code>TimesRoman</code> / <code>TimesRomanBold</code></td><td>Classic serif fallback metrics</td></tr>
+            <tr><td><code>Courier</code>, <code>Consolas</code>, <code>Menlo</code>, <code>Mono</code></td><td>Courier New</td><td>Standard <code>Courier</code> / <code>CourierBold</code></td><td>Fixed-width tabular alignment</td></tr>
+            <tr><td>Thai Unicode range (<code>U+0E00</code>–<code>U+0E7F</code>)</td><td>Sarabun</td><td>Embedded <code>Sarabun</code> TrueType (Regular/Bold)</td><td>Full glyph shaping &amp; ToUnicode CMap</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>Why Subset Fonts Cannot Simply Re-Type New Letters:</strong> If an original PDF embedded only the letters <code>A, B, C, 1, 2</code> in a subset font, the glyphs for <code>D, E, Z, 9</code> literally do not exist inside the file. Replacing the line with a clean Standard 14 vector font (or embedded Sarabun for Thai) ensures every newly typed character renders crisply and stays searchable.</div>
+    </section>
+
+    <div class="ad-box">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2755334129768775"
+           data-ad-slot="1967935125"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>try { if (window.location.protocol.startsWith('http')) (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}</script>
+    </div>
+
+    <section class="article-section">
+      <h2>3. Two-Stage Selection Model: Box Mode vs. Caret Mode</h2>
+      <p>A common frustration in browser PDF editors is trying to drag a text box and accidentally highlighting characters inside it — or pressing the Left Arrow key to move a caret and accidentally shifting the entire box off alignment. PDFGod eliminates this ambiguity with a deliberate two-stage selection model inside <code>js/canvas-controller.js</code>:</p>
+      <ul>
+        <li><strong>Stage 1 — Box-Selection Mode (Dashed Blue Outline):</strong> Triggered on the first click. The box behaves like a vector graphic object: drag smoothly across the page, press <kbd>Arrow Keys</kbd> to nudge by 5px, hold <kbd>Shift</kbd> + <kbd>Arrow Keys</kbd> for precision 1px micro-nudges, or press <kbd>Ctrl+D</kbd> to duplicate.</li>
+        <li><strong>Stage 2 — Character-Editing Mode (Solid Blue Outline):</strong> Triggered on the second click inside a selected box. Keyboard arrows now move the text cursor character by character, <kbd>Backspace</kbd> deletes letters instead of the whole object, and double-clicking selects whole words (including Thai word boundaries via <code>Intl.Segmenter</code>).</li>
+      </ul>
+
+      <figure class="figure-box">
+        <img src="docs/screenshots/04-group-nudge-and-duplicate.png" alt="Multi-selecting and nudging groups of text elements together in PDFGod" loading="lazy">
+        <div class="figure-caption">Selecting multiple text spans and divider lines together lets users nudge, duplicate, copy-paste, or align an entire block as a cohesive unit.</div>
+      </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>4. Exact Width-Based Center on Page Math</h2>
+      <p>Centering a text box solely by its DOM container width fails whenever an editable box has extra trailing padding or after a shorter or longer string replaces the original wording. When <strong>Center on Page</strong> is clicked in the Text Properties Bar, PDFGod measures the exact rendered pixel width of the visible text using the active font family, font weight, and font size on an offscreen canvas <code>measureText()</code> context — then computes:</p>
+      <pre><code>const centeredX = (pageWidthPt - measuredTextWidthPt) / 2;</code></pre>
+      <p>The result stays optically centered both on the live screen canvas and inside the exported vector PDF — regardless of how much shorter or longer the updated heading becomes.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>5. Sub-Pixel Vertical Drift &amp; Baseline Preservation</h2>
+      <p>When a DOM <code>&lt;div&gt;</code> overlays a PDF canvas, tiny mismatches between CSS line-height ascender/descender ratios and PDF baseline coordinates can make edited text jump 2–4 points up or down upon export. PDFGod calibrates export Y-coordinates by subtracting font-specific baseline offset factors during <code>PDFEngine.exportPDF()</code>, keeping edited numbers inside tightly spaced invoice tables and government forms locked flush with neighboring unedited columns.</p>
+      <h3>Practical Precision Editing Tips</h3>
+      <ul>
+        <li><strong>Use Zoom for Micro-Alignment:</strong> Press <kbd>+</kbd> to zoom to 150% or 200% before aligning tight table decimals or tax-box digits; 1px arrow micro-nudges (<kbd>Shift</kbd>+<kbd>Arrow Keys</kbd>) scale proportionally with the page coordinate system for crisp placement.</li>
+        <li><strong>Copy Formatting Across Related Fields:</strong> After dialing in the ideal font size and color for one corrected invoice row, select it and press <kbd>Ctrl+D</kbd> / <kbd>Cmd+D</kbd> to duplicate the styled element onto neighboring lines instead of re-selecting font properties manually.</li>
+        <li><strong>Match Ink Color on Scanned or Tinted Forms:</strong> Not every PDF prints pure <code>#000000</code> black — many financial statements use dark charcoal (<code>#1f2937</code> or <code>#333333</code>) or brand navy. Adjusting the text color picker in the Text Properties Bar blends edited lines seamlessly with surrounding original text.</li>
+        <li><strong>Verify Mixed-Font Lines After Export:</strong> Lines containing both regular labels and bold figures sometimes split into two independent matrix runs in the source PDF. Click each segment individually or select both with <kbd>Shift</kbd>+Click to nudge them horizontally as one unit before exporting.</li>
+        <li><strong>Keep Original File Backups:</strong> When editing legal or tax paperwork, save the first revised draft with <strong>Save As...</strong> (<kbd>Ctrl+Shift+S</kbd>) until visual proofing in an external PDF viewer confirms alignment, margins, and typography.</li>
+      </ul>
+    </section>
+
+    <section class="related-guides">
+      <h2>Quick Takeaway &amp; Next Steps</h2>
+      <p style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 14px;">In-place PDF editing succeeds when coordinate accuracy, font substitution, and clean stream replacement work together. Launching <strong>Try Sample PDF</strong> on the <a href="index.html">PDFGod Home Page</a> lets visitors practice selecting individual text lines with <kbd>E</kbd>, micro-nudging digits with <kbd>Shift</kbd>+<kbd>Arrow Keys</kbd>, centering revised headings optically, and exporting vector-sharp PDFs with zero server uploads.</p>
+      <h2>Related Engineering Guides</h2>
+      <div class="related-grid">
+        <a href="guide-batch-pdf-headers.html" class="guide-card"><div class="guide-card-tag">Automation</div><h3>Batch Multi-Page Headers</h3><p>Apply matched text edits and alignment across 50+ pages at once.</p></a>
+        <a href="guide-thai-pdf.html" class="guide-card"><div class="guide-card-tag">Typography</div><h3>Thai PDF Typography &amp; CMaps</h3><p>Handling four-tier Thai stacked vowels and embedded Sarabun fonts.</p></a>
+        <a href="guide-pdf-security.html" class="guide-card"><div class="guide-card-tag">Security</div><h3>Stream Redaction &amp; AES-256</h3><p>Confirming replaced text strings are stripped from PDF content streams.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
+      <a href="guide.html">User Guide</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
+      <a href="changelog.html">Changelog</a> &bull;
+      <a href="about.html">About</a> &bull;
+      <a href="contact.html">Contact</a> &bull;
+      <a href="privacy.html">Privacy</a> &bull;
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
+    </p>
+    <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
+  </footer>
+</body>
+</html>

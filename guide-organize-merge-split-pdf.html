@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chayneps.github.io/guide-organize-merge-split-pdf.html">
+  <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
+  <meta name="google-adsense-account" content="ca-pub-2755334129768775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
+  <title>Lossless PDF Page Management: Merging, Splitting &amp; Synchronized 90° Rotation — PDFGod v18</title>
+  <meta name="description" content="How to merge, reorder, extract, split, and rotate multi-page PDF documents without recompression quality loss using page-tree dictionary copying, 1/2/3-column grid sorting, and synchronized 2D annotation matrix rotation.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Lossless PDF Page Management: Merging, Splitting, Extracting Page Ranges & Synchronized 90° Rotation",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://chayneps.github.io/guide-organize-merge-split-pdf.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l2 2 4-4"/></svg>
+        <span>PDFGod</span>
+        <span class="brand-version">v18</span>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html">Knowledge Base</a>
+        <a href="guide.html">User Guide</a>
+        <a href="guide-thai-pdf.html">Thai PDF</a>
+        <a href="guide-pdf-to-excel.html">PDF to Excel</a>
+        <a href="guide-pdf-security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="articles.html">Knowledge Base</a> <span>/</span> <span>Organize, Merge &amp; Split</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">Engineering Deep Dive &bull; Page Tree Operations</div>
+      <h1>Lossless PDF Page Management: Merging, Splitting, Extracting Ranges &amp; Synchronized Rotation</h1>
+      <p>How PDFGod reorganizes, merges, splits, and rotates multi-page PDF files directly through page-tree dictionary copying — avoiding rasterization blur while keeping every overlaid annotation mathematically aligned.</p>
+      <div class="byline">Authored by <strong>Chayne P.S.</strong> &bull; Modules: <code>js/pdf-engine.js</code>, <code>js/ui-controller.js</code> &bull; December 20, 2026</div>
+    </header>
+
+    <section class="article-section">
+      <h2>1. Why Page-Tree Copying Beats "Print to PDF" Re-Encoding</h2>
+      <p>A common workaround for splitting or merging PDF pages is using the operating system's <em>Print &rarr; Save as PDF</em> dialog with a page range. While convenient, printing often rasterizes vector graphics into flattened bitmaps, drops embedded searchable text layers, recompresses JPEG photos (introducing fuzzy artifacts), and strips hyperlinks or font tables.</p>
+      <p>PDFGod takes the lossless structural approach supported by <code>PDF-Lib</code>: copying raw indirect page objects and referenced resource dictionaries directly between the source and destination PDF <code>/Pages</code> trees via <code>outDoc.copyPages(srcDoc, pageIndices)</code>. Original compressed images, vector strokes, and embedded fonts pass straight into the output file byte-for-byte without quality loss.</p>
+
+      <figure class="figure-box">
+        <img src="docs/screenshots/05-multi-column-page-organizer.png" alt="Multi-column 2-up and 3-up page organizer in PDFGod">
+        <div class="figure-caption">Switching the main viewport between 1-, 2-, and 3-column layouts makes inspecting and reordering multi-page PDF ranges effortless.</div>
+      </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>2. Multi-Column Grid Sorting &amp; Drag-and-Drop Merging</h2>
+      <p>Traditional PDF editors restrict users to reordering tiny 80-pixel sidebar thumbnails, making it difficult to tell apart similar forms or financial schedules. PDFGod supports full-resolution multi-column layout viewing (1, 2, or 3 pages per row), persisted locally across sessions via <code>localStorage</code>:</p>
+      <ul>
+        <li><strong>Drag-and-Drop Reordering:</strong> Drag a single page or a Shift-selected contiguous range of pages inside either the left thumbnail sidebar or the main viewport canvas. A live drop indicator line shows the exact insertion slot (e.g., <em>"Move 3 pages (Pages 4–6) to after Page 1"</em>).</li>
+        <li><strong>External PDF Insertion at Any Position:</strong> Drag one or more PDF files from Finder or Windows Explorer directly between two existing pages in the main viewport to insert pages precisely where needed — or click <strong>Add Page from PDF</strong> in the sidebar to append to the bottom.</li>
+        <li><strong>Blank Page Insertion:</strong> Click <strong>Add Blank Page</strong> to insert a fresh A4 sheet (<code>595.28 &times; 841.89 pt</code>) for cover sheets, annex separators, or freeform notes.</li>
+      </ul>
+    </section>
+
+    <div class="ad-box">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2755334129768775"
+           data-ad-slot="1967935125"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>try { if (window.location.protocol.startsWith('http')) (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}</script>
+    </div>
+
+    <section class="article-section">
+      <h2>3. Extracting &amp; Splitting Page Ranges: Two Non-Destructive Modes</h2>
+      <p>When one or more pages are selected in the viewport (using click, <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+click for individual picks, or <kbd>Shift</kbd>+click for ranges), the contextual properties bar reveals the <strong>Extract page to file</strong> action. Clicking it opens a modal offering two distinct splitting workflows:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Extraction Mode</th>
+              <th>Output File Created</th>
+              <th>Effect on Active Document</th>
+              <th>Ideal Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Export Copy</strong></td>
+              <td>Standalone PDF containing selected pages + their annotations</td>
+              <td>Active document stays completely unchanged</td>
+              <td>Pulling out a single invoice or signed signature page to email</td>
+            </tr>
+            <tr>
+              <td><strong>Extract &amp; Remove</strong></td>
+              <td>Standalone PDF containing selected pages + their annotations</td>
+              <td>Selected pages are removed from the open working document</td>
+              <td>Splitting a large scanned batch into separate per-client files</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>During extraction, PDFGod automatically suggests a clear range-encoded filename such as <code>report_pages_2-5.pdf</code> and opens the native OS Save Picker on Chromium browsers so destination folders and overwrites behave identically to desktop software.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>4. Synchronized 90° Annotation Rotation Math</h2>
+      <p>A subtle bug in many web PDF tools occurs when a user annotates or signs a scanned page, realizes the page is rotated sideways, and rotates the page 90° clockwise: the background PDF rotates cleanly, while every typed label, highlight, rectangle, and signature stays stranded in the old unrotated coordinate frame.</p>
+      <p>Introduced in PDFGod v9, rotating a page invokes synchronized 2D coordinate transformation across every annotation stored on that page index inside <code>js/annotation-manager.js</code>:</p>
+      <pre><code>// Clockwise 90° coordinate transform on a page of dimensions (W, H):
+const newX = H - (oldY + oldHeight);
+const newY = oldX;
+const newWidth = oldHeight;
+const newHeight = oldWidth;</code></pre>
+      <p>Lines, freehand pen strokes, highlight bars, text edits, and signatures pivot cleanly around the page center and preserve exact visual alignment with the underlying scanned or vector layout.</p>
+
+      <figure class="figure-box">
+        <img src="docs/screenshots/06-synchronized-page-rotation.png" alt="Synchronized annotation and text rotation on a rotated PDF page in PDFGod" loading="lazy">
+        <div class="figure-caption">Rotating a page 90° transforms all overlaid text annotations, shapes, highlights, and signatures in lockstep with the page content.</div>
+      </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>5. Practical Multi-Document Assembly Workflow</h2>
+      <ol>
+        <li>Open the primary contract or report via <strong>Open PDF</strong> (or start with <strong>Create Blank PDF</strong> for a fresh cover page).</li>
+        <li>Switch the layout selector to <strong>2 Pages</strong> or <strong>3 Pages</strong> in a row for high-level visual review.</li>
+        <li>Drag supporting receipts, ID scans, or Excel-generated PDF appendices directly into the gaps between pages.</li>
+        <li>Rotate any sideways scans using the thumbnail card rotate icon and verify overlaid signatures rotate cleanly.</li>
+        <li>Use <strong>Extract page to file</strong> if subsets need to go to separate recipients, then press <kbd>Ctrl+S</kbd> to save the assembled packet directly to disk.</li>
+      </ol>
+      <h3>Edge Cases When Merging &amp; Splitting Complex PDFs</h3>
+      <ul>
+        <li><strong>Handling Mixed Paper Sizes (A4 + US Letter):</strong> Merging an A4 European invoice (<code>595 &times; 842 pt</code>) with a US Letter cover sheet (<code>612 &times; 792 pt</code>) preserves each page's exact physical MediaBox dimensions rather than distorting aspect ratios or cropping margins. Every page renders and prints cleanly at its native size.</li>
+        <li><strong>Password-Protected Source PDFs:</strong> When appending pages from an encrypted document, unlock the protected file first inside its own tab (saving an unlocked working copy if authorized) so page dictionaries copy cleanly without ciphertext stream conflicts.</li>
+        <li><strong>Duplicating Template Pages Inside a Single File:</strong> Use the thumbnail card duplicate action to clone a blank checklist or timesheet page multiple times inside the same PDF without leaving the browser.</li>
+        <li><strong>File Size Expectations After Merging:</strong> Because PDFGod copies raw page objects without re-encoding embedded images, the size of a merged PDF roughly equals the sum of its input files. Extracting 2 pages out of a 50-page manual drops the resulting file size sharply because unused page streams and orphaned images are excluded automatically from the new PDF tree.</li>
+        <li><strong>Deleting Accidental Blank Trailing Pages:</strong> Many exported Word and ERP reports append an unwanted blank final page caused by trailing paragraph breaks. Switch to <strong>3 Pages</strong> in a row, scroll directly to the bottom, delete the empty trailing page, and press <kbd>Ctrl+S</kbd> to replace the original file cleanly on disk.</li>
+        <li><strong>Safe Printing After Reordering:</strong> Pressing <kbd>Ctrl+P</kbd> / <kbd>Cmd+P</kbd> after reordering prints strictly in the updated visual page order, honoring every 90° rotation and newly inserted blank or merged page.</li>
+      </ul>
+    </section>
+
+    <section class="related-guides">
+      <h2>Quick Takeaway &amp; Next Steps</h2>
+      <p style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 14px;">Unlike rasterizing <em>Print to PDF</em> workarounds that blur scans and strip searchable text, page-tree copying inside PDFGod merges, reorders, splits, and extracts PDF ranges with zero recompression loss. Pair 2-column or 3-column grid views with Shift-click range selection, synchronized 90° annotation matrix rotation, and native OS saving to assemble polished multi-document packets directly in local browser memory without uploading confidential files anywhere.</p>
+      <h2>Related Engineering Guides</h2>
+      <div class="related-grid">
+        <a href="guide-batch-pdf-headers.html" class="guide-card"><div class="guide-card-tag">Automation</div><h3>Batch Multi-Page Headers</h3><p>Add consistent footers or disclaimers across newly merged PDF packets.</p></a>
+        <a href="guide-filesystem-api-offline-pdf.html" class="guide-card"><div class="guide-card-tag">Web APIs</div><h3>Direct Save &amp; Offline HTML</h3><p>Overwriting merged packets on disk without numbered duplicate files.</p></a>
+        <a href="guide-edit-pdf-text.html" class="guide-card"><div class="guide-card-tag">Vector Text</div><h3>In-Place PDF Text Matrices</h3><p>Fine-tuning headings and page text after combining multiple PDFs.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
+      <a href="guide.html">User Guide</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
+      <a href="changelog.html">Changelog</a> &bull;
+      <a href="about.html">About</a> &bull;
+      <a href="contact.html">Contact</a> &bull;
+      <a href="privacy.html">Privacy</a> &bull;
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
+    </p>
+    <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
+  </footer>
+</body>
+</html>

@@ -7,46 +7,22 @@
   <link rel="canonical" href="https://chayneps.github.io/guide-pdf-to-excel.html">
   <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
   <meta name="google-adsense-account" content="ca-pub-2755334129768775">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775"
-       crossorigin="anonymous"></script>
-  <title>Client-Side PDF Table to Excel (.xlsx) Conversion Without Server Uploads — PDFGod v18</title>
-  <meta name="description" content="How PDFGod converts multi-page financial PDF tables into formatted Microsoft Excel (.xlsx) workbooks directly inside the browser using spatial grid clustering, vector line parsing, and OpenXML ZIP generation.">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
+  <title>Extracting Financial PDF Tables to Excel (.xlsx) Locally — PDFGod v18</title>
+  <meta name="description" content="Technical breakdown of client-side PDF table to Excel (.xlsx) conversion: PDF vector path operators, Y-baseline row clustering, column projection, currency parsing, and zero-dependency OpenXML CRC32 ZIP packaging.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
-  <style>
-    :root { --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --bg-app: #0f172a; --bg-surface: #1e293b; --text-light: #f8fafc; --text-muted: #94a3b8; --primary: #3b82f6; --primary-hover: #2563eb; --border-dark: #334155; --radius-sm: 6px; --radius-md: 10px; }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font-sans); background-color: var(--bg-app); color: var(--text-light); line-height: 1.75; -webkit-font-smoothing: antialiased; }
-    .site-header { background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid var(--border-dark); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
-    .header-inner { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand-logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.15rem; color: var(--text-light); text-decoration: none; }
-    .brand-logo svg { width: 26px; height: 26px; color: var(--primary); }
-    .brand-version { font-size: 0.75rem; font-weight: 700; padding: 1px 7px; background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border-radius: 4px; border: 1px solid rgba(139, 92, 246, 0.4); }
-    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .site-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.86rem; font-weight: 500; padding: 6px 10px; border-radius: var(--radius-sm); }
-    .site-nav a:hover, .site-nav a.active { color: var(--text-light); background: var(--bg-surface); }
-    .site-nav a.btn-launch { background: var(--primary); color: #fff; font-weight: 600; }
-    .site-nav a.btn-launch:hover { background: var(--primary-hover); }
-    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
-    .article-header { margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px solid var(--border-dark); }
-    .article-meta { font-size: 0.85rem; color: #93c5fd; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
-    .article-header h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 14px; color: #fff; }
-    .article-header p { font-size: 1.05rem; color: var(--text-muted); }
-    .article-section { background: var(--bg-surface); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 28px 32px; margin-bottom: 26px; }
-    .article-section h2 { font-size: 1.35rem; color: #60a5fa; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-dark); }
-    .article-section h3 { font-size: 1.08rem; color: #e2e8f0; margin: 18px 0 8px; }
-    .article-section p { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 14px; }
-    .article-section ul, .article-section ol { margin: 10px 0 16px 22px; color: #cbd5e1; font-size: 0.95rem; }
-    .article-section li { margin-bottom: 8px; }
-    .figure-box { margin: 22px 0; background: #0f172a; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); overflow: hidden; }
-    .figure-box img { width: 100%; height: auto; display: block; }
-    .figure-caption { padding: 10px 14px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-dark); }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85em; background: #0f172a; border: 1px solid var(--border-dark); padding: 2px 6px; border-radius: 4px; color: #93c5fd; }
-    .ad-box { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 16px; margin: 26px 0; text-align: center; }
-    .ad-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
-    .site-footer { border-top: 1px solid var(--border-dark); padding: 32px 20px; text-align: center; color: var(--text-muted); font-size: 0.88rem; background: #0b1120; }
-    .site-footer a { color: #60a5fa; text-decoration: none; }
-    .site-footer a:hover { text-decoration: underline; }
-  </style>
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Extracting Financial PDF Tables to Excel (.xlsx) 100% Locally in the Browser",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" },
+    "datePublished": "2026-11-18",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://chayneps.github.io/guide-pdf-to-excel.html"
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -57,11 +33,12 @@
         <span class="brand-version">v18</span>
       </a>
       <nav class="site-nav" aria-label="Main Navigation">
-        <a href="index.html" class="btn-launch">Launch PDF Editor</a>
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html">Knowledge Base</a>
         <a href="guide.html">User Guide</a>
         <a href="guide-thai-pdf.html">Thai PDF</a>
         <a href="guide-pdf-to-excel.html" class="active">PDF to Excel</a>
-        <a href="guide-pdf-security.html">Redaction &amp; AES</a>
+        <a href="guide-pdf-security.html">Security</a>
         <a href="changelog.html">Changelog</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
@@ -70,21 +47,52 @@
   </header>
 
   <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="articles.html">Knowledge Base</a> <span>/</span> <span>PDF to Excel</span>
+    </nav>
+
     <header class="article-header">
-      <div class="article-meta">Engineering Deep Dive &bull; Spreadsheet Conversion</div>
+      <div class="article-meta">Engineering Deep Dive &bull; Spreadsheet Reconstruction</div>
       <h1>Extracting Financial PDF Tables to Excel (.xlsx) 100% Locally in Your Browser</h1>
-      <p>How PDFGod converts multi-page bank statements, EOBs, and invoices into native Microsoft Excel workbooks with borders, numeric formatting, and edits preserved—with zero cloud uploads.</p>
+      <p>How PDFGod parses vector path rules, clusters Y-baselines into rows, projects column boundaries, formats live numeric cells, and packages OpenXML ZIP workbooks entirely in JavaScript memory.</p>
+      <div class="byline">Authored by <strong>Chayne P.S.</strong> &bull; Module: <code>js/excel-exporter.js</code> &bull; Updated December 20, 2026</div>
     </header>
 
     <section class="article-section">
-      <h2>1. The Challenge: PDFs Have No Concept of "Tables" or "Cells"</h2>
-      <p>Unlike HTML or Excel spreadsheets, the PDF format has no <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, or <code>&lt;td&gt;</code> tags. Under the hood, a financial table in a PDF is simply a flat collection of unrelated drawing commands: horizontal strokes, vertical divider lines, rectangles, and positioned text strings scattered at arbitrary floating-point coordinates.</p>
-      <p>Basic copy-and-paste flattens every row into broken single-column text, while online PDF-to-Excel converters force you to upload confidential payroll sheets, medical EOBs, and tax schedules to unknown third-party servers.</p>
+      <h2>1. Why PDFs Have No Concept of Tables, Rows, or Cells</h2>
+      <p>Unlike HTML documents or Excel spreadsheets, the PDF specification contains no semantic <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, or <code>&lt;td&gt;</code> tags. A bank statement or insurance Explanation of Benefits (EOB) rendered inside a PDF is strictly a flat sequence of unrelated drawing commands: horizontal stroke segments, vertical dividers, shaded header rectangles, and floating-point text strings positioned independently in page user space.</p>
+      <p>Copying a PDF table into Excel directly collapses columns into a single messy column or splits decimal numbers apart. Meanwhile, cloud PDF-to-Excel converters require uploading sensitive payroll reports, tax returns, and banking histories to remote servers. PDFGod solves both problems by reconstructing native OpenXML (<code>.xlsx</code>) workbooks locally inside browser RAM.</p>
 
       <figure class="figure-box">
-        <img src="docs/screenshots/08-export-excel-and-save.png" alt="Exporting multi-page PDF documents to formatted Excel (.xlsx) in PDFGod">
-        <div class="figure-caption">PDFGod's Save menu includes direct Export to Excel (.xlsx) using the native OS File Picker or local browser download.</div>
+        <img src="docs/screenshots/08-export-excel-and-save.png" alt="Exporting multi-page PDF tables to formatted Excel (.xlsx) in PDFGod">
+        <div class="figure-caption">PDFGod's Save menu exports every page as a formatted Excel worksheet while preserving in-editor edits, redactions, borders, and numeric types.</div>
       </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>2. Step-by-Step Pipeline Inside <code>js/excel-exporter.js</code></h2>
+      <h3>Step 1: Parsing Text Baselines &amp; Vector Path Operators</h3>
+      <p>For each page in the active document, <code>ExcelExporter</code> requests both <code>page.getTextContent()</code> and the graphics operator stream via <code>page.getOperatorList()</code>. While walking the operator stream, the parser tracks the active Current Transformation Matrix (CTM) stack (<code>save</code> / <code>restore</code> / <code>transform</code>) and records PDF path construction commands:</p>
+      <ul>
+        <li><code>m</code> (<code>moveTo</code>) and <code>l</code> (<code>lineTo</code>): Identify straight horizontal rules and vertical column separators once stroked (<code>S</code>, <code>s</code>).</li>
+        <li><code>re</code> (<code>rectangle</code>): Identify thin horizontal/vertical border bars (many accounting generators draw lines as 0.5pt-tall filled rectangles rather than strokes) as well as shaded table header bands (<code>f</code>, <code>F</code>, <code>f*</code>).</li>
+      </ul>
+
+      <h3>Step 2: Respecting In-Editor Edits, Redactions &amp; Annotations</h3>
+      <p>Unlike standalone batch converters that blindly parse the raw original file, PDFGod runs the Excel exporter over the live edited document state:</p>
+      <ul>
+        <li>Text spans covered by whiteout/blackout blocks or deleted via <strong>Select text</strong> (<kbd>E</kbd>) are filtered out so redacted IDs never leak into the spreadsheet.</li>
+        <li>Modified amounts, corrected invoice dates, and newly added Thai or English annotations are merged into their exact spatial X/Y coordinates prior to row clustering.</li>
+      </ul>
+
+      <h3>Step 3: Y-Baseline Row Clustering &amp; Column Boundary Projection</h3>
+      <p>PDF generators rarely place every cell in the same row at an identical floating-point Y coordinate (subscripted values or bold headers often sit 0.3–1.8 pt higher or lower). PDFGod groups spans using vertical tolerance clustering:</p>
+      <pre><code>// Two text spans share a row when their baseline delta is within dynamic font tolerance:
+const sameRow = Math.abs(spanA.y - spanB.y) &lt;= Math.max(2.5, Math.min(spanA.height, spanB.height) * 0.45);</code></pre>
+      <p>Next, column boundaries are derived from two signals combined: explicit vertical vector rules discovered in Step 1, and horizontal whitespace projection gaps across rows where tables omit vertical grid lines (a common layout in minimalist invoices and credit card statements). Multi-word phrases within the same cell preserve internal single spaces, while large horizontal gaps advance to the next column letter (<code>A</code>, <code>B</code>, <code>C</code>, ...).</p>
+
+      <h3>Step 4: Numeric &amp; Currency Detection for Live Formulas</h3>
+      <p>Text values exported blindly as strings break Excel's <code>SUM()</code> and <code>AVERAGE()</code> functions. The exporter inspects cell text against currency and numeric patterns (handling thousands separators, decimal points, leading <code>$</code> / <code>€</code> / <code>฿</code> symbols, and accounting parentheses like <code>(450.00)</code> representing negative values). Verified numeric values are written with <code>t="n"</code> XML cell type and matching number formatting styles so spreadsheets calculate immediately upon opening.</p>
     </section>
 
     <div class="ad-box">
@@ -99,37 +107,77 @@
     </div>
 
     <section class="article-section">
-      <h2>2. How PDFGod Reconstructs Excel Workbooks (Inside <code>js/excel-exporter.js</code>)</h2>
-      <h3>Step 1: Extracting Text Baselines &amp; Operator-List Vector Borders</h3>
-      <p>On every page, PDFGod reads both <code>page.getTextContent()</code> and the low-level graphics operator list (<code>page.getOperatorList()</code>). By walking vector path commands (<code>moveTo</code>, <code>lineTo</code>, <code>rectangle</code>, <code>stroke</code>), PDFGod detects horizontal table rules, vertical column separators, and filled header shading rectangles.</p>
+      <h2>3. Zero-Dependency OpenXML (<code>.xlsx</code>) Packaging &amp; CRC32 ZIP</h2>
+      <p>To keep PDFGod completely self-contained inside a single offline HTML file with zero runtime NPM dependencies, <code>ExcelExporter</code> constructs every required OpenXML file in memory and bundles them with a built-in CRC32 ZIP archive writer:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Archive Entry</th>
+              <th>Purpose Inside the <code>.xlsx</code> Package</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>[Content_Types].xml</code></td><td>Declares MIME types for workbook, styles, relationships, and worksheets.</td></tr>
+            <tr><td><code>_rels/.rels</code></td><td>Maps root package entry point to <code>xl/workbook.xml</code>.</td></tr>
+            <tr><td><code>xl/workbook.xml</code></td><td>Defines one worksheet tab per PDF page (<code>Page 1</code>, <code>Page 2</code>, ...).</td></tr>
+            <tr><td><code>xl/_rels/workbook.xml.rels</code></td><td>Connects sheet IDs to individual worksheet XML files and styles.</td></tr>
+            <tr><td><code>xl/styles.xml</code></td><td>Stores bold header fonts, thin/medium cell borders, shading fills, alignments, and numeric formats.</td></tr>
+            <tr><td><code>xl/worksheets/sheetN.xml</code></td><td>Contains reconstructed column widths, row heights, styled borders, numeric cells, and UTF-8 strings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On Chromium browsers, PDFGod prompts the native OS Save dialog via <code>window.showSaveFilePicker()</code> and writes the binary archive directly to disk. Browsers without File System Access API support receive a standard Blob download automatically.</p>
+    </section>
 
-      <h3>Step 2: Respecting In-Editor Redactions, Edits &amp; Annotations</h3>
-      <p>Because the Excel exporter sits inside the PDFGod editor rather than running blindly on the raw file:</p>
+    <section class="article-section">
+      <h2>4. Vector PDFs vs. Scanned PDFs: What Works Best</h2>
       <ul>
-        <li>Any original PDF text deleted or covered by whiteout/blackout redactions is excluded automatically from Excel output.</li>
-        <li>Any edited text fields or newly typed annotations (including Thai Sarabun labels) are merged directly into their corresponding spatial coordinates in the exported worksheet.</li>
+        <li><strong>Born-Digital Vector PDFs (Best Results):</strong> Bank statements, SaaS invoices, payroll exports, EOBs, and PDFs generated from Word/Excel/ERP systems contain real text operators and vector lines — producing clean, formula-ready spreadsheets immediately.</li>
+        <li><strong>Scanned Image PDFs:</strong> Paper receipts photographed or scanned into flat PNG/JPEG streams inside a PDF contain zero selectable text characters. Without an OCR text layer, vector extraction produces empty worksheets. Use <strong>Try Sample PDF</strong> on the <a href="index.html">PDFGod Home Page</a> to test born-digital table extraction on a bordered invoice immediately.</li>
+        <li><strong>Multi-Line Wrapped Descriptions:</strong> If a table row wraps descriptive text across two tight vertical lines without horizontal dividers, review the first two rows in Excel and merge wrapped descriptions if required before running pivot tables.</li>
       </ul>
+      <h3>Preparing Extracted Spreadsheets for Accounting &amp; Auditing</h3>
+      <ol>
+        <li><strong>Verify Column Totals Against PDF Subtotals:</strong> Immediately after opening the generated <code>.xlsx</code> file, add a temporary <code>=SUM(...)</code> formula beneath every numeric column and cross-check it against the original PDF subtotal printed at the bottom of the statement. Any discrepancy flags a wrapped description or footnote line that shifted columns.</li>
+        <li><strong>Handle Multi-Page Repeating Headers:</strong> Because PDFGod creates one worksheet tab per PDF page (<code>Page 1</code>, <code>Page 2</code>, etc.), auditors can verify each statement page independently before consolidating rows into a single master ledger tab.</li>
+        <li><strong>Check Accounting Negative Signs:</strong> PDF statements format debits either with a leading hyphen (<code>-125.40</code>), trailing minus (<code>125.40-</code>), or parentheses (<code>(125.40)</code>). Spot-checking negative rows confirms debit columns sum cleanly with the intended sign.</li>
+        <li><strong>Keep Raw Source PDFs Paired With Exports:</strong> Store the original read-only statement alongside the exported workbook inside a dated archive folder so every reconciled figure can be traced directly back to its visual source page.</li>
+      </ol>
+    </section>
 
-      <h3>Step 3: Spatial Row &amp; Column Clustering + Native Number Detection</h3>
-      <p>PDFGod clusters text spans that share vertical Y-baseline tolerance into logical spreadsheet rows, aligns column boundaries against both vector grid dividers and X-projection gaps, and parses numeric currency values (`$1,234.50` → clean numeric cell values rather than dead strings) so `SUM()` and Excel formulas work immediately upon opening.</p>
-
-      <h3>Step 4: Zero-Dependency OpenXML (.xlsx) ZIP Generation</h3>
-      <p>To keep PDFGod portable inside a single offline file with zero external NPM runtime dependencies, <code>ExcelExporter</code> generates all required OpenXML parts in memory—<code>[Content_Types].xml</code>, <code>xl/workbook.xml</code>, <code>xl/styles.xml</code> (with bold headers and cell borders), and per-page <code>xl/worksheets/sheetN.xml</code>—and archives them with a built-in CRC32/Store ZIP packager before writing to disk via <code>showSaveFilePicker</code>.</p>
+    <section class="related-guides">
+      <h2>Quick Takeaway &amp; Next Steps</h2>
+      <p style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 14px;">By combining graphics operator border detection, dynamic Y-baseline row clustering, currency number typing, and in-memory OpenXML CRC32 ZIP packaging, PDFGod converts born-digital financial PDFs into clean, formula-ready <code>.xlsx</code> workbooks without sending bank statements or payroll schedules to cloud APIs. Test the exporter immediately with the bordered table inside <a href="index.html">Try Sample PDF</a>.</p>
+      <h2>Related Engineering Guides</h2>
+      <div class="related-grid">
+        <a href="guide-thai-pdf.html" class="guide-card"><div class="guide-card-tag">Typography</div><h3>Thai PDF Typography &amp; CMaps</h3><p>How normalized UTF-8 Thai headers export cleanly into Excel sheets.</p></a>
+        <a href="guide-filesystem-api-offline-pdf.html" class="guide-card"><div class="guide-card-tag">Web APIs</div><h3>Direct Save &amp; Offline HTML</h3><p>Using showSaveFilePicker to replace existing .xlsx and .pdf files cleanly.</p></a>
+        <a href="guide-hipaa-gdpr-local-pdf.html" class="guide-card"><div class="guide-card-tag">Privacy</div><h3>Zero-Upload Financial Workflows</h3><p>Keeping bank statements and medical EOBs strictly inside local RAM.</p></a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p style="margin-bottom: 10px;">
-      <a href="index.html">PDF Editor Home</a> &bull;
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
       <a href="guide.html">User Guide</a> &bull;
-      <a href="guide-thai-pdf.html">Thai PDF Guide</a> &bull;
-      <a href="guide-pdf-to-excel.html">PDF to Excel Guide</a> &bull;
-      <a href="guide-pdf-security.html">Redaction &amp; AES</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
       <a href="changelog.html">Changelog</a> &bull;
       <a href="about.html">About</a> &bull;
       <a href="contact.html">Contact</a> &bull;
       <a href="privacy.html">Privacy</a> &bull;
-      <a href="terms.html">Terms</a>
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
     </p>
     <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
   </footer>

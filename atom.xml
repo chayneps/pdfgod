@@ -2,10 +2,10 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://chayneps.github.io/atom.xml</id>
   <title>PDFGod — Client-Side PDF Editor Guides &amp; Releases</title>
-  <subtitle>Technical tutorials, typography engineering guides, and version release updates for PDFGod.</subtitle>
+  <subtitle>Technical engineering articles, typography deep dives, privacy guides, and version release updates for PDFGod.</subtitle>
   <link href="https://chayneps.github.io/" rel="alternate" type="text/html"/>
   <link href="https://chayneps.github.io/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-11-18T04:45:00Z</updated>
+  <updated>2026-12-20T17:00:00Z</updated>
   <author>
     <name>Chayne P.S.</name>
     <uri>https://github.com/chayneps</uri>
@@ -13,65 +13,121 @@
 
   <entry>
     <id>https://chayneps.github.io/</id>
-    <title>PDFGod v18 — Lightweight Web Editor &amp; File System Access API In-Place Save</title>
+    <title>PDFGod v18 — Clean Landing Mode, Sample Invoice PDF &amp; File System Access API</title>
     <link href="https://chayneps.github.io/"/>
-    <updated>2026-11-18T04:45:00Z</updated>
-    <summary>Fast modular web app at chayneps.github.io plus offline single-file pdfgod.html edition, supporting direct in-place file overwriting via showSaveFilePicker and FileSystemFileHandle.</summary>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Normal-scrolling landing experience with 1-click Try Sample PDF and Create Blank PDF launchers, modular lightweight web build, and direct in-place disk saves.</summary>
+  </entry>
+
+  <entry>
+    <id>https://chayneps.github.io/articles.html</id>
+    <title>PDFGod Engineering Knowledge Base &amp; PDF Internals Glossary</title>
+    <link href="https://chayneps.github.io/articles.html"/>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Central hub indexing 9 original PDF engineering guides, workflow decision matrix, and ISO 32000 terminology glossary.</summary>
   </entry>
 
   <entry>
     <id>https://chayneps.github.io/guide.html</id>
-    <title>PDFGod Complete User Guide &amp; Visual Workflow Tutorials</title>
+    <title>PDFGod v18 Complete User Guide &amp; Illustrated Tutorials</title>
     <link href="https://chayneps.github.io/guide.html"/>
-    <updated>2026-11-18T04:45:00Z</updated>
-    <summary>Step-by-step illustrated guide covering in-place text editing, multi-page batch header replacement, multi-slot signatures, stream redaction, and Excel conversion.</summary>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Illustrated walkthrough manual covering text editing, batch headers, signatures, redaction, Excel conversion, Thai typography, troubleshooting, and shortcuts.</summary>
+  </entry>
+
+  <entry>
+    <id>https://chayneps.github.io/guide-edit-pdf-text.html</id>
+    <title>In-Place PDF Text Editing: Text Matrices (Tm), Font Matching &amp; Alignment</title>
+    <link href="https://chayneps.github.io/guide-edit-pdf-text.html"/>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>How PDFGod extracts affine text matrices, handles subset fonts, separates box-move vs. caret-edit modes, and centers headings optically.</summary>
+  </entry>
+
+  <entry>
+    <id>https://chayneps.github.io/guide-batch-pdf-headers.html</id>
+    <title>Batch-Editing Recurring Headers, Footers &amp; Disclaimers Across Multi-Page PDFs</title>
+    <link href="https://chayneps.github.io/guide-batch-pdf-headers.html"/>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Spatial coordinate tolerance matching across 50+ pages, Visual Layout Preview offsets, and reusable LocalStorage Saved Layers.</summary>
+  </entry>
+
+  <entry>
+    <id>https://chayneps.github.io/guide-sign-pdf-online.html</id>
+    <title>Signing PDF Contracts Privately: Bézier Ink Smoothing, Scripts &amp; Company Seals</title>
+    <link href="https://chayneps.github.io/guide-sign-pdf-online.html"/>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Visual ESIGN/UETA signatures vs. PKI certificates, quadratic Bézier curve smoothing, multi-slot cursive styles, and transparent PNG seal preparation.</summary>
+  </entry>
+
+  <entry>
+    <id>https://chayneps.github.io/guide-organize-merge-split-pdf.html</id>
+    <title>Lossless PDF Page Management: Merge, Split, Extract &amp; Synchronized 90° Rotation</title>
+    <link href="https://chayneps.github.io/guide-organize-merge-split-pdf.html"/>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Copying PDF page trees without recompression loss, 1/2/3-column grid sorting, range extraction, and 2D annotation rotation math.</summary>
   </entry>
 
   <entry>
     <id>https://chayneps.github.io/guide-thai-pdf.html</id>
-    <title>Solving Thai PDF Typography in Browsers: Stacked Tone Marks &amp; Windows-874 PUA</title>
+    <title>Solving Thai PDF Typography: Stacked Tone Marks, Windows-874 PUA &amp; ToUnicode CMaps</title>
     <link href="https://chayneps.github.io/guide-thai-pdf.html"/>
-    <updated>2026-11-18T04:45:00Z</updated>
-    <summary>Deep dive on embedded Sarabun TrueType fonts, zero clipping Thai line height metrics, legacy PUA normalization, and ToUnicode CMap patching.</summary>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Full Windows-874 PUA mapping table, embedded Sarabun TrueType fonts, CustomFontEmbedder CMap repair, and Buddhist Era (พ.ศ.) dates.</summary>
   </entry>
 
   <entry>
     <id>https://chayneps.github.io/guide-pdf-to-excel.html</id>
-    <title>Extracting Financial PDF Tables to Excel (.xlsx) 100% Locally in Browser</title>
+    <title>Extracting Financial PDF Tables to Excel (.xlsx) 100% Locally</title>
     <link href="https://chayneps.github.io/guide-pdf-to-excel.html"/>
-    <updated>2026-11-18T04:45:00Z</updated>
-    <summary>How PDFGod parses vector table borders and spatial text baselines to package OpenXML .xlsx workbooks in JavaScript memory.</summary>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Parsing vector path operators, Y-baseline row clustering, currency detection, and zero-dependency OpenXML CRC32 ZIP packaging.</summary>
   </entry>
 
   <entry>
     <id>https://chayneps.github.io/guide-pdf-security.html</id>
-    <title>True PDF Stream Redaction &amp; Client-Side AES-256 Encryption</title>
+    <title>True PDF Stream Redaction &amp; AES-256 Encryption vs. Cloud Upload Risks</title>
     <link href="https://chayneps.github.io/guide-pdf-security.html"/>
-    <updated>2026-11-18T04:45:00Z</updated>
-    <summary>Why black boxes fail to delete underlying text, how BT...ET content stream token removal works, and zero-server 256-bit AES PDF encryption.</summary>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Why visual black boxes leak text, BT...ET token removal, RC4 vs. AES-256 revision matrix, and a 5-point post-redaction checklist.</summary>
+  </entry>
+
+  <entry>
+    <id>https://chayneps.github.io/guide-filesystem-api-offline-pdf.html</id>
+    <title>File System Access API &amp; Self-Contained Offline HTML Architecture</title>
+    <link href="https://chayneps.github.io/guide-filesystem-api-offline-pdf.html"/>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Atomic disk overwrites with FileSystemFileHandle.createWritable(), browser fallback matrix, and Blob-URL Web Workers inside pdfgod.html.</summary>
+  </entry>
+
+  <entry>
+    <id>https://chayneps.github.io/guide-hipaa-gdpr-local-pdf.html</id>
+    <title>Zero-Upload Document Workflows: HIPAA, GDPR &amp; Local PDF Processing</title>
+    <link href="https://chayneps.github.io/guide-hipaa-gdpr-local-pdf.html"/>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Data minimization principles for medical EOBs and tax records, verifying zero outbound traffic in Chrome DevTools, and workstation hygiene.</summary>
   </entry>
 
   <entry>
     <id>https://chayneps.github.io/changelog.html</id>
     <title>PDFGod Engineering Release Notes (v1–v18)</title>
     <link href="https://chayneps.github.io/changelog.html"/>
-    <updated>2026-11-18T04:45:00Z</updated>
-    <summary>Full version history from v1 through v18 documenting all PDF editing, Thai typography, security, print, and Excel export releases.</summary>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Full version history from v1 through v18 documenting all PDF editing, Thai typography, security, print, and Excel export milestones.</summary>
   </entry>
 
   <entry>
     <id>https://chayneps.github.io/about.html</id>
     <title>About PDFGod &amp; Client-Side Security Architecture</title>
     <link href="https://chayneps.github.io/about.html"/>
-    <updated>2026-11-18T04:45:00Z</updated>
-    <summary>Overview of PDF.js + PDF-Lib dual-engine architecture and zero-upload client-side privacy guarantees.</summary>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Architecture map of PDF.js, PDF-Lib, Fontkit, and local-only modules authored by Chayne P.S.</summary>
   </entry>
 
   <entry>
     <id>https://chayneps.github.io/contact.html</id>
     <title>Contact &amp; Support — PDFGod</title>
     <link href="https://chayneps.github.io/contact.html"/>
-    <updated>2026-11-18T04:45:00Z</updated>
-    <summary>Maintainer contact details, bug reporting links, and feature request community resources.</summary>
+    <updated>2026-12-20T17:00:00Z</updated>
+    <summary>Direct email, GitHub issue tracker, security reporting instructions, and feature request community links.</summary>
   </entry>
 </feed>

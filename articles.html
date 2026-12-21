@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chayneps.github.io/articles.html">
+  <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
+  <meta name="google-adsense-account" content="ca-pub-2755334129768775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
+  <title>PDF Engineering Knowledge Base &amp; Technical Articles — PDFGod v18</title>
+  <meta name="description" content="Complete index of technical engineering guides covering client-side PDF text matrices, Thai Sarabun typography, OpenXML Excel table reconstruction, BT...ET stream redaction, AES-256 encryption, File System Access API, and zero-upload HIPAA/GDPR workflows.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "PDFGod Knowledge Base & Technical Guides",
+    "url": "https://chayneps.github.io/articles.html",
+    "description": "In-depth engineering articles and workflow guides on client-side PDF editing, typography, encryption, redaction, and Excel conversion.",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l2 2 4-4"/></svg>
+        <span>PDFGod</span>
+        <span class="brand-version">v18</span>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html" class="active">Knowledge Base</a>
+        <a href="guide.html">User Guide</a>
+        <a href="guide-thai-pdf.html">Thai PDF</a>
+        <a href="guide-pdf-to-excel.html">PDF to Excel</a>
+        <a href="guide-pdf-security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-wide">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <span>Knowledge Base</span>
+    </nav>
+
+    <header class="page-hero">
+      <div class="article-meta">Technical Documentation &bull; 9 Engineering Guides</div>
+      <h1>PDF Engineering Knowledge Base &amp; Workflow Guides</h1>
+      <p>Practical reference documentation authored by Chayne P.S. explaining how client-side PDF parsing, vector text reconstruction, international font shaping, real content-stream redaction, and desktop-class local file saving work inside modern web browsers.</p>
+      <div class="byline">Curated for <strong>PDFGod v18</strong> &bull; Updated December 20, 2026 &bull; 100% Zero-Upload Client-Side Architecture</div>
+    </header>
+
+    <section class="card">
+      <h2>Browse All Deep-Dive Technical Guides</h2>
+      <p>Each guide below examines a specific real-world PDF problem, documents the exact internal mechanics used inside PDFGod's open-source JavaScript modules, and walks through verifiable step-by-step workflows with screenshots.</p>
+      <div class="guide-grid">
+        <a href="guide-edit-pdf-text.html" class="guide-card">
+          <div class="guide-card-tag">Vector Text &amp; Layout</div>
+          <h3>In-Place PDF Text Editing Explained</h3>
+          <p>How PDF text transformation matrices (<code>Tm</code>) position glyph runs, how font substitution works, and how two-stage box vs. caret selection prevents accidental shifts.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+        <a href="guide-batch-pdf-headers.html" class="guide-card">
+          <div class="guide-card-tag">Automation &amp; Templates</div>
+          <h3>Batch-Editing Headers &amp; Disclaimers Across Multi-Page PDFs</h3>
+          <p>Spatial coordinate tolerance matching across 50+ pages, fine-tuning multi-line offsets inside the Visual Layout Preview stage, and storing reusable overlays in LocalStorage.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+        <a href="guide-sign-pdf-online.html" class="guide-card">
+          <div class="guide-card-tag">Signing &amp; Stamps</div>
+          <h3>Signing PDF Contracts Privately in Your Browser</h3>
+          <p>Quadratic Bézier ink smoothing for stylus signatures, calligraphic cursive script slots, ESIGN/UETA visual signature fundamentals, and transparent PNG seal preparation.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+        <a href="guide-organize-merge-split-pdf.html" class="guide-card">
+          <div class="guide-card-tag">Page Tree Operations</div>
+          <h3>Lossless PDF Page Management: Merge, Split &amp; Rotate</h3>
+          <p>Why page-tree dictionary copying avoids image recompression loss, 1/2/3-column grid sorting, range extraction, and synchronized 90° annotation matrix rotation.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+        <a href="guide-thai-pdf.html" class="guide-card">
+          <div class="guide-card-tag">Typography &amp; CMap</div>
+          <h3>Solving Thai PDF Typography &amp; Stacked Tone Marks</h3>
+          <p>Four-level vertical vowel anatomy, full Windows-874 PUA mapping table, embedded Sarabun TrueType fonts, ToUnicode CMap repair, and Buddhist Era (พ.ศ.) dates.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+        <a href="guide-pdf-to-excel.html" class="guide-card">
+          <div class="guide-card-tag">Data Extraction</div>
+          <h3>Extracting Financial PDF Tables to Excel (.xlsx)</h3>
+          <p>Parsing vector path operators (<code>m</code>, <code>l</code>, <code>re</code>), Y-baseline row clustering math, live currency number formatting, and CRC32 OpenXML ZIP packaging.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+        <a href="guide-pdf-security.html" class="guide-card">
+          <div class="guide-card-tag">Redaction &amp; Crypto</div>
+          <h3>True Stream Redaction &amp; AES-256 Encryption</h3>
+          <p>Why black overlay rectangles leak copyable text, removing <code>BT...ET</code> operators in streams and Form XObjects, RC4 vs. AES-256 comparison, and post-redaction audits.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+        <a href="guide-filesystem-api-offline-pdf.html" class="guide-card">
+          <div class="guide-card-tag">Web Platform APIs</div>
+          <h3>File System Access API &amp; Offline HTML Architecture</h3>
+          <p>Eliminating numbered <code>(1).pdf</code> downloads with <code>createWritable()</code>, Chromium vs. Safari/Firefox fallbacks, and Blob-URL Web Worker bundling inside <code>pdfgod.html</code>.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+        <a href="guide-hipaa-gdpr-local-pdf.html" class="guide-card">
+          <div class="guide-card-tag">Compliance &amp; Privacy</div>
+          <h3>Zero-Upload Workflows for Medical, Legal &amp; Tax PDFs</h3>
+          <p>Data minimization principles under HIPAA and GDPR, browser memory isolation, auditing zero outbound packets in Chrome DevTools, and shared-workstation cleanup.</p>
+          <div class="guide-card-footer">Read Guide &rarr;</div>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-box">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2755334129768775"
+           data-ad-slot="1967935125"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>try { if (window.location.protocol.startsWith('http')) (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}</script>
+    </div>
+
+    <section class="card">
+      <h2>Workflow Decision Matrix: Which Tool Should Be Used?</h2>
+      <p>Choosing the right workflow avoids unnecessary quality loss, hidden metadata leaks, or broken text layers when exporting finished documents.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task / Document Problem</th>
+              <th>Recommended PDFGod Tool</th>
+              <th>Underlying Mechanism</th>
+              <th>Output Integrity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fix a typo, date, or dollar figure on a single page</td>
+              <td>Select text (<kbd>E</kbd>)</td>
+              <td>Stream token replacement + vector font redraw</td>
+              <td>Crisp vector, searchable</td>
+            </tr>
+            <tr>
+              <td>Update a recurring disclaimer across 20–100 pages</td>
+              <td>Batch Group Editor (<em>Match Across Pages</em>)</td>
+              <td>Bounding-box + text similarity clustering</td>
+              <td>Uniform spacing across pages</td>
+            </tr>
+            <tr>
+              <td>Remove SSN, bank account, or medical ID permanently</td>
+              <td>Select text (<kbd>E</kbd>) delete or Blackout</td>
+              <td><code>BT...ET</code> operator removal in streams</td>
+              <td>Verify via copy-paste &amp; search</td>
+            </tr>
+            <tr>
+              <td>Convert a bank statement or invoice into spreadsheets</td>
+              <td>Save &rarr; Export to Excel (<code>.xlsx</code>)</td>
+              <td>Operator-list grid lines + Y-row clustering</td>
+              <td>Native numbers &amp; cell borders</td>
+            </tr>
+            <tr>
+              <td>Apply signature or stamp across multiple contracts</td>
+              <td>Signature (<kbd>G</kbd>) / Saved Layers</td>
+              <td>Quadratic Bézier smoothing + PNG embedding</td>
+              <td>Aspect-locked transparent overlay</td>
+            </tr>
+            <tr>
+              <td>Reorder, merge, or extract pages into a new file</td>
+              <td>1/2/3-Column View + Extract Pages</td>
+              <td>Direct PDF page-tree dictionary copying</td>
+              <td>Zero JPEG/vector recompression</td>
+            </tr>
+            <tr>
+              <td>Edit Thai contracts without clipped tone marks</td>
+              <td>Select text (<kbd>E</kbd>) + Sarabun + <kbd>พ.ศ.</kbd></td>
+              <td>PUA normalization + Fontkit TrueType CMap</td>
+              <td>Searchable, unclipped Unicode</td>
+            </tr>
+            <tr>
+              <td>Overwrite the exact file opened from disk</td>
+              <td>Save (<kbd>Ctrl+S</kbd>) on Chromium</td>
+              <td><code>FileSystemFileHandle.createWritable()</code></td>
+              <td>Replaces in place, no <code>(1).pdf</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>PDF Internals Glossary for Developers &amp; Power Users</h2>
+      <p>The ISO 32000 PDF specification uses specialized terminology for text layout, font encoding, and cryptography. The glossary below defines the core concepts referenced across PDFGod's documentation.</p>
+      <dl class="glossary-list">
+        <dt>Content Stream</dt>
+        <dd>A compressed (usually FlateDecode) byte stream attached to a PDF page dictionary containing drawing instructions for text, vector lines, fills, and embedded images in postfix notation.</dd>
+        <dt><code>BT</code> / <code>ET</code> Operators</dt>
+        <dd><code>BT</code> (Begin Text) and <code>ET</code> (End Text) delimit a text object block inside a content stream. Only text positioning and string-painting operators (<code>Tm</code>, <code>Tf</code>, <code>Tj</code>, <code>TJ</code>) are valid inside a <code>BT ... ET</code> block.</dd>
+        <dt>Text Matrix (<code>Tm</code>)</dt>
+        <dd>A six-number affine transformation array <code>[a b c d e f]</code> mapping character glyph coordinates into page user space. Values <code>e</code> and <code>f</code> represent horizontal and vertical baseline offsets in typographic points (1 pt = 1/72 inch).</dd>
+        <dt><code>ToUnicode</code> CMap</dt>
+        <dd>A character map table embedded inside a font dictionary that translates internal font glyph IDs back to standard Unicode codepoints. Without a valid <code>ToUnicode</code> CMap, viewers can draw letters correctly on screen while copy-paste and Ctrl+F produce garbage characters.</dd>
+        <dt>Form XObject</dt>
+        <dd>A reusable self-contained vector/text graphic sub-stream referenced from one or more pages via the <code>Do</code> operator. Corporate invoices and exported reports frequently store headers, logos, and disclaimers inside Form XObjects.</dd>
+        <dt>AES-256 Revision 6 (ISO 32000-2)</dt>
+        <dd>Modern PDF encryption standard combining SHA-256/384/512 iterated key derivation with 256-bit AES block encryption, replacing deprecated 40-bit and 128-bit RC4 algorithms that can be brute-forced on consumer GPUs.</dd>
+        <dt>OpenXML (<code>.xlsx</code>)</dt>
+        <dd>Microsoft Excel's standard ZIP-packaged XML document format containing <code>[Content_Types].xml</code>, workbook metadata, cell styles, shared strings, and per-sheet XML row/cell definitions.</dd>
+        <dt><code>FileSystemFileHandle</code></dt>
+        <dd>A W3C File System Access API object granted by the browser after explicit user file selection. Retaining the handle lets web apps call <code>createWritable()</code> to replace the exact original file on disk.</dd>
+        <dt>Private Use Area (PUA)</dt>
+        <dd>Unicode codepoint ranges reserved for vendor-specific glyphs. Older Thai PDF authoring tools mapped shifted vowels and tone marks into <code>U+F700</code>–<code>U+F71A</code>, requiring normalization back to standard Thai Unicode (<code>U+0E00</code>–<code>U+0E7F</code>).</dd>
+      </dl>
+    </section>
+
+    <div class="cta-banner">
+      <div>
+        <h3>Ready to inspect how these engines behave on a real PDF?</h3>
+        <p>Launch PDFGod with a built-in 1-page sample invoice or open any local PDF directly in browser memory.</p>
+      </div>
+      <a href="index.html" class="cta-btn">Open PDFGod Editor &rarr;</a>
+    </div>
+
+    <section class="card">
+      <h2>Recommended Reading Paths by Use Case</h2>
+      <p>Different professionals rely on distinct subsets of PDFGod's client-side toolset. Follow the reading sequence matching the workflow at hand to get productive quickly without guessing which tools preserve searchability, encryption, or formatting.</p>
+      <ul>
+        <li><strong>Accountants, Bookkeepers &amp; Financial Analysts:</strong> Start with <a href="guide-pdf-to-excel.html">Extracting Financial PDF Tables to Excel (.xlsx)</a> to understand how vector borders and currency formatting produce formula-ready spreadsheets, continue with <a href="guide-hipaa-gdpr-local-pdf.html">Zero-Upload Document Workflows</a> to audit browser memory isolation for client bank statements, and review <a href="guide-filesystem-api-offline-pdf.html">File System Access API &amp; Offline HTML</a> to overwrite working ledgers cleanly without duplicate downloads.</li>
+        <li><strong>Legal Assistants, HR Teams &amp; Contract Reviewers:</strong> Begin with <a href="guide-pdf-security.html">True PDF Stream Redaction &amp; AES-256 Encryption</a> to avoid visual black-box leaks, follow with <a href="guide-sign-pdf-online.html">Signing PDF Contracts Privately</a> for ESIGN/UETA visual signature fundamentals, and finish with <a href="guide-batch-pdf-headers.html">Batch-Editing Recurring Headers &amp; Disclaimers</a> for uniform clause updates across multi-page agreements.</li>
+        <li><strong>Thai Businesses, Tax Preparers &amp; Multilingual Offices:</strong> Read <a href="guide-thai-pdf.html">Solving Thai PDF Typography</a> for full Windows-874 PUA normalization details and Sarabun TrueType embedding behavior, then pair with <a href="guide-edit-pdf-text.html">In-Place PDF Text Editing</a> to master baseline alignment and exact optical heading centering on bilingual forms.</li>
+        <li><strong>Operations, Records Clerks &amp; Air-Gapped Workstations:</strong> Combine <a href="guide-organize-merge-split-pdf.html">Lossless PDF Page Management</a> with the standalone downloadable <a href="https://chayneps.github.io/pdfgod/pdfgod.html"><code>pdfgod.html</code> offline bundle</a> so scanned packets can be sorted, rotated, merged, and split completely offline on locked-down workstations.</li>
+      </ul>
+      <h3>How Technical Documentation Is Verified Against Live Code</h3>
+      <p>Every guide in this Knowledge Base is authored directly alongside PDFGod's JavaScript modules in the public GitHub repository. Matrix equations, encryption revisions, PUA mapping tables, keyboard shortcuts, and OpenXML archive paths correspond directly to shipped code in <strong>Version 18</strong> rather than generic third-party summaries. When a future version modifies save behavior, font shaping, or tool controls, both the code and corresponding guide pages are updated together inside the same release cycle.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
+      <a href="guide.html">User Guide</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
+      <a href="changelog.html">Changelog</a> &bull;
+      <a href="about.html">About</a> &bull;
+      <a href="contact.html">Contact</a> &bull;
+      <a href="privacy.html">Privacy</a> &bull;
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
+    </p>
+    <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,5 +1,11 @@
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /pdfgod_v*.html
+Disallow: /pdfgod/pdfgod_v*.html
+Disallow: /template.html
+Disallow: /pdfgod/template.html
+Disallow: /test-*.js
+Disallow: /pdfgod/test-*.js
 
 User-agent: *
 Allow: /

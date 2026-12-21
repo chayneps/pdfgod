@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chayneps.github.io/guide-sign-pdf-online.html">
+  <link rel="alternate" type="application/atom+xml" title="PDFGod Releases &amp; Tutorials" href="https://chayneps.github.io/atom.xml">
+  <meta name="google-adsense-account" content="ca-pub-2755334129768775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775" crossorigin="anonymous"></script>
+  <title>Signing PDF Contracts Privately in Your Browser: Bézier Ink, Scripts &amp; Seals — PDFGod v18</title>
+  <meta name="description" content="How to sign PDF contracts, tax forms, and leases locally in browser memory: quadratic Bézier ink smoothing, ESIGN/UETA visual signature fundamentals, multi-slot cursive signature storage, and transparent PNG seal preparation.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M10 13l2 2 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Signing PDF Contracts Privately in Your Browser: Smooth Bézier Ink Drawing, Calligraphic Scripts & Transparent Company Seals",
+    "author": { "@type": "Person", "name": "Chayne P.S.", "url": "https://github.com/chayneps" },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://chayneps.github.io/guide-sign-pdf-online.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l2 2 4-4"/></svg>
+        <span>PDFGod</span>
+        <span class="brand-version">v18</span>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="btn-launch">Launch Editor</a>
+        <a href="articles.html">Knowledge Base</a>
+        <a href="guide.html">User Guide</a>
+        <a href="guide-thai-pdf.html">Thai PDF</a>
+        <a href="guide-pdf-to-excel.html">PDF to Excel</a>
+        <a href="guide-pdf-security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="articles.html">Knowledge Base</a> <span>/</span> <span>Signatures &amp; Seals</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">Engineering Deep Dive &bull; Digital Signing</div>
+      <h1>Signing PDF Contracts Privately in Your Browser: Smooth Bézier Ink, Calligraphic Scripts &amp; Seals</h1>
+      <p>How PDFGod creates crisp, transparent handwritten signatures, calligraphic typed scripts, and aspect-locked company stamps entirely inside local browser storage without uploading personal signature graphics to cloud servers.</p>
+      <div class="byline">Authored by <strong>Chayne P.S.</strong> &bull; Module: <code>js/signature-pad.js</code> &bull; December 20, 2026</div>
+    </header>
+
+    <section class="article-section">
+      <h2>1. Visual Electronic Signatures vs. Certificate-Based Digital Signatures</h2>
+      <p>Before signing a contract or filing electronically, it helps to understand the two categories of PDF signatures used globally:</p>
+      <ul>
+        <li><strong>Visual Electronic Signatures (e-Signatures):</strong> A graphical signature, typed cursive name, or company seal placed directly on a signature line inside a PDF. Under laws such as the U.S. <strong>ESIGN Act</strong>, <strong>UETA</strong>, and general commercial contract law in many jurisdictions, visual electronic signatures are widely accepted for leases, NDAs, purchase orders, HR forms, and approval memos when both parties intend to sign electronically.</li>
+        <li><strong>Cryptographic Certificate Signatures (PKI / PAdES):</strong> Signatures bound to an X.509 certificate issued by a trusted Certificate Authority (or government e-ID token) that cryptographically seal the PDF bytes against post-signing modification. Regulated filings (such as notarized deeds or certain tax submissions) specifically mandate PKI certificate signatures rather than visual ink images.</li>
+      </ul>
+      <div class="callout"><strong>Privacy Advantage:</strong> Cloud e-signature tools often store a permanent image of your handwritten signature on remote servers and lock basic PDF signing behind monthly subscriptions. PDFGod executes every stroke, font render, and PNG embed strictly inside local memory with zero accounts or uploads.</div>
+
+      <figure class="figure-box">
+        <img src="docs/screenshots/07-annotations-signatures-stamps.png" alt="Transparent drawn signature, typed scripts, and approval stamps in PDFGod">
+        <div class="figure-caption">PDFGod preserves alpha transparency on every drawn signature, typed script, and PNG seal so underlying signature rules remain visible.</div>
+      </figure>
+    </section>
+
+    <section class="article-section">
+      <h2>2. How Quadratic Bézier Smoothing Produces Natural Ink Curves</h2>
+      <p>Raw pointer events reported by a browser during fast mouse or trackpad signing arrive at discrete intervals (typically 60–120 Hz). Connecting those raw points with straight <code>lineTo()</code> segments yields jagged, polygonal handwriting. Inside <code>js/signature-pad.js</code>, PDFGod smooths ink strokes using quadratic Bézier midpoint interpolation:</p>
+      <pre><code>// For consecutive pointer samples p1, p2:
+const midX = (p1.x + p2.x) / 2;
+const midY = (p1.y + p2.y) / 2;
+ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);</code></pre>
+      <p>Because each curve passes cleanly through consecutive midpoints using the actual pointer sample as its control point, tangent angles match seamlessly across segments — delivering fluid cursive loops on both touchscreens and laptop trackpads. When saved, PDFGod auto-trims empty transparent padding around the stroke bounding box so the placed signature sits snugly on the PDF line with crisp high-DPI resolution.</p>
+    </section>
+
+    <div class="ad-box">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2755334129768775"
+           data-ad-slot="1967935125"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>try { if (window.location.protocol.startsWith('http')) (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}</script>
+    </div>
+
+    <section class="article-section">
+      <h2>3. Multi-Slot Persistence: 3 Drawn Slots &amp; 3 Typed Cursive Slots</h2>
+      <p>Many professionals switch constantly between a full legal signature, short initials, and a spouse's or secondary approval mark. Version 17+ of PDFGod provides dedicated persistent slots stored locally in <code>localStorage</code>:</p>
+      <ul>
+        <li><strong>3 Drawn Signature Slots:</strong> Save up to three distinct freehand signatures (e.g., Full Name in navy blue, Initials in black, Reviewer Mark in crimson) with independent ink color and thickness settings.</li>
+        <li><strong>3 Typed Cursive Signature Slots:</strong> Store three typed text presets paired with any of four calligraphic fonts — <em>Great Vibes</em>, <em>Dancing Script</em>, <em>Sacramento</em>, and <em>Alex Brush</em> — plus selectable ink color.</li>
+        <li><strong>Single-Click Placement &amp; Reset:</strong> Opening the signature modal (<kbd>G</kbd>) immediately displays saved slots for rapid multi-page signing, while any slot can be cleared or replaced in one click.</li>
+      </ul>
+    </section>
+
+    <section class="article-section">
+      <h2>4. Preparing Crisp Transparent PNG Company Seals &amp; Wet-Ink Scans</h2>
+      <p>To embed a rubber company stamp (common on invoices and Asian/European corporate agreements) or a wet-ink signature scanned from paper:</p>
+      <ol>
+        <li>Photograph or scan the signature/stamp straight-on under even lighting against clean white paper.</li>
+        <li>Convert the white background to alpha transparency (PNG format) using any local image editor so the stamp never draws an ugly white square covering printed lines underneath.</li>
+        <li>Save at roughly 600–1000 px wide for sharp printing without bloating final PDF byte size.</li>
+        <li>Upload inside the Signature modal's <strong>Upload</strong> tab or via the toolbar <strong>Insert Image</strong> icon.</li>
+        <li>Drag any corner resize handle to scale the signature or stamp — PDFGod locks the exact aspect ratio automatically so circular company seals remain perfectly round and handwriting never stretches.</li>
+      </ol>
+    </section>
+
+    <section class="article-section">
+      <h2>5. Best Practices for Signed PDF Hygiene</h2>
+      <ul>
+        <li><strong>Add the Date Beside the Signature:</strong> Use the <strong>Add Text</strong> tool (<kbd>T</kbd>) — or the one-click <strong>พ.ศ.</strong> date button for Thai forms — right next to the signature line.</li>
+        <li><strong>Verify Placement in Print Preview:</strong> Press <kbd>Ctrl+P</kbd> / <kbd>Cmd+P</kbd> to verify ink color contrast and alignment on paper before sending.</li>
+        <li><strong>Use Shared-Computer Caution:</strong> On public library or kiosk browsers, clear saved signature slots before leaving the machine (details in <a href="guide-hipaa-gdpr-local-pdf.html">HIPAA, GDPR &amp; Local Workflows</a>).</li>
+      </ul>
+      <h3>Frequently Asked Questions About Browser PDF Signing</h3>
+      <ul>
+        <li><strong>Why use navy blue ink instead of pure black ink?</strong> Many legal and administrative offices prefer dark navy ink (such as <code>#1e3a8a</code>) because it visually distinguishes an executed signature copy from a blank photocopied template, even when both print cleanly on color or monochrome printers.</li>
+        <li><strong>Can a single signature be placed on 10 pages quickly?</strong> Yes. After placing and scaling the signature once on Page 1, select it and press <kbd>Ctrl+C</kbd> / <kbd>Cmd+C</kbd>, navigate to subsequent signature pages, and press <kbd>Ctrl+V</kbd> / <kbd>Cmd+V</kbd>. For recurring multi-element signature blocks (signature + printed name + job title + company seal), store the whole combination inside <strong>Saved Layers</strong> for one-click reuse across future contracts.</li>
+        <li><strong>Will uploaded PNG signatures appear blurry when printed?</strong> PDFGod embeds PNG signatures directly at their native pixel resolution rather than downsampling to screen DPI. For crisp 300 DPI laser printing on a 2-inch-wide signature line, uploading an image roughly 600–900 pixels wide achieves sharp ink edges with minimal file-size overhead.</li>
+        <li><strong>What if a signature needs to cross over printed lines or text?</strong> Because both drawn canvas signatures and typed cursive renders export with genuine RGBA alpha transparency, printed horizontal signature lines remain visible cleanly right behind the ink strokes without producing an opaque white rectangle.</li>
+        <li><strong>Does signing with PDFGod lock the file against further edits?</strong> Placing a visual signature alone keeps the document editable. To prevent casual alterations or restrict viewing access before emailing the executed agreement, apply a 256-bit AES password via the header Lock icon or <strong>Save As...</strong> dialog.</li>
+      </ul>
+    </section>
+
+    <section class="related-guides">
+      <h2>Quick Takeaway &amp; Next Steps</h2>
+      <p style="color: var(--text-body); font-size: 0.94rem; margin-bottom: 14px;">Visual electronic signing inside PDFGod pairs smooth quadratic Bézier ink curves, four calligraphic script styles, and aspect-locked transparent PNG stamps with strict local privacy. Because drawn slots and typed presets live solely in browser <code>localStorage</code> and embedded PNGs never leave local RAM, personal signatures stay completely off remote vendor databases. Open the <a href="index.html">Sample Invoice PDF</a> and press <kbd>G</kbd> to test signing, scaling, and date-stamping right on the signature line.</p>
+      <h2>Related Engineering Guides</h2>
+      <div class="related-grid">
+        <a href="guide-pdf-security.html" class="guide-card"><div class="guide-card-tag">Security</div><h3>AES-256 Encryption After Signing</h3><p>Lock signed agreements with a 256-bit AES password prior to emailing.</p></a>
+        <a href="guide-batch-pdf-headers.html" class="guide-card"><div class="guide-card-tag">Automation</div><h3>Saved Layers &amp; Reusable Stamps</h3><p>Save combined signature + date + seal overlays for 1-click multi-page reuse.</p></a>
+        <a href="guide-hipaa-gdpr-local-pdf.html" class="guide-card"><div class="guide-card-tag">Privacy</div><h3>Zero-Upload Document Hygiene</h3><p>Clearing localStorage slots and keeping signatures off third-party clouds.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-links">
+      <a href="index.html">Home</a> &bull;
+      <a href="articles.html">Knowledge Base</a> &bull;
+      <a href="guide.html">User Guide</a> &bull;
+      <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+      <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+      <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+      <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+      <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+      <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+      <a href="guide-pdf-security.html">Security</a> &bull;
+      <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+      <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a> &bull;
+      <a href="changelog.html">Changelog</a> &bull;
+      <a href="about.html">About</a> &bull;
+      <a href="contact.html">Contact</a> &bull;
+      <a href="privacy.html">Privacy</a> &bull;
+      <a href="terms.html">Terms</a> &bull;
+      <a href="atom.xml">Atom Feed</a>
+    </p>
+    <p>PDFGod v18 &bull; Created and maintained by <strong>Chayne P.S.</strong> &bull; Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
+  </footer>
+</body>
+</html>

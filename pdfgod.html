@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-landing">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://chayneps.github.io/">
   <meta name="google-adsense-account" content="ca-pub-2755334129768775">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755334129768775"
-       crossorigin="anonymous"></script>
   <title>PDFGod v18 — Free Client-Side In-Browser PDF Editor, Signer & Excel Converter</title>
   <meta name="description" content="Edit existing PDF text in-place, add digital signatures, batch-edit multi-page headers, redact confidential data, encrypt with AES-256, and export PDF tables to Excel (.xlsx) 100% locally in your browser with zero server uploads.">
   <meta property="og:title" content="PDFGod v18 — Private Client-Side In-Browser PDF Editor">
@@ -492,6 +490,100 @@ html, body {
 body.is-opening-pdf,
 body.is-opening-pdf * {
   cursor: wait !important;
+}
+
+/* Landing Page Mode (Clean normal-scrolling website until a PDF is opened) */
+.landing-header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.landing-header-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.landing-header-nav a:hover {
+  color: var(--text-light);
+  background-color: var(--bg-surface);
+}
+
+body:not(.is-landing) .landing-header-nav {
+  display: none !important;
+}
+
+html.is-landing,
+body.is-landing {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+body.is-landing #app {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+body.is-landing .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: auto;
+  min-height: var(--header-height);
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 20px;
+}
+
+body.is-landing .app-body {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+body.is-landing .app-viewport {
+  height: auto !important;
+  min-height: calc(100vh - var(--header-height)) !important;
+  max-height: none !important;
+  overflow: visible !important;
+  background-color: var(--bg-app);
+  padding: 36px 16px 64px;
+}
+
+body.is-landing .doc-title-wrapper,
+body.is-landing .toolbar-container,
+body.is-landing .app-sidebar,
+body.is-landing #btn-print-header,
+body.is-landing #btn-toggle-password,
+body.is-landing #btn-undo,
+body.is-landing #btn-redo,
+body.is-landing #btn-shortcuts,
+body.is-landing .header-actions .tool-separator,
+body.is-landing .header-actions .dropdown-wrapper {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  body.is-landing .landing-header-nav {
+    order: 3;
+    width: 100%;
+    padding-top: 4px;
+    border-top: 1px solid rgba(51, 65, 85, 0.55);
+  }
 }
 
 /* --- css/toolbar.css --- */
@@ -1722,10 +1814,10 @@ body.is-opening-pdf * {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  max-width: 600px;
-  width: 90%;
-  margin: auto;
-  padding: 24px 28px;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 30px;
   background-color: var(--bg-surface);
   border: 2px dashed #475569;
   border-radius: var(--radius-lg);
@@ -1734,6 +1826,15 @@ body.is-opening-pdf * {
   transition: all 0.2s ease;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.dropzone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 .empty-dropzone.drag-over .dropzone-box,
@@ -1748,10 +1849,6 @@ body.is-opening-pdf * {
 
 .empty-dropzone.drag-over .dropzone-ad-wrapper {
   pointer-events: none;
-}
-
-ins.adsbygoogle[data-ad-status="unfilled"] {
-  display: none !important;
 }
 
 /* Landing Documentation & Publisher Content (Visible in Empty State) */
@@ -3458,12 +3555,12 @@ body.batch-editor-open .pdf-text-element .text-element-handle {
 
   </style>
 </head>
-<body>
+<body class="is-landing">
   <div id="app">
     <!-- Top Application Header -->
     <header class="app-header">
       <div class="brand-section">
-        <a href="#" class="brand-logo" title="PDFGod Browser PDF Editor">
+        <a href="index.html" class="brand-logo" title="PDFGod Browser PDF Editor">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
@@ -3481,6 +3578,17 @@ body.batch-editor-open .pdf-text-element .text-element-handle {
           <input type="text" class="doc-title-input" value="document.pdf" spellcheck="false">
         </div>
       </div>
+
+      <nav class="landing-header-nav" aria-label="Primary Navigation">
+        <a href="articles.html">Knowledge Base</a>
+        <a href="guide.html">User Guide</a>
+        <a href="guide-thai-pdf.html">Thai PDF</a>
+        <a href="guide-pdf-to-excel.html">PDF to Excel</a>
+        <a href="guide-pdf-security.html">Security</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
 
       <div class="header-actions">
         <!-- Open File -->
@@ -3884,13 +3992,28 @@ body.batch-editor-open .pdf-text-element .text-element-handle {
               </svg>
             </div>
             <h2 class="dropzone-title">Open or drop a PDF here</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; max-width: 520px; line-height: 1.5;">
+              Edit original PDF text in place, sign contracts, batch-update recurring headers, redact sensitive strings, convert tables to Excel (.xlsx), and overwrite files directly on disk — 100% locally in the browser.
+            </p>
 
             <div class="dropzone-actions">
-              <button class="btn btn-primary" id="btn-dropzone-open" style="padding: 10px 20px; font-size: 0.95rem;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+              <button class="btn btn-primary" id="btn-dropzone-open" style="padding: 10px 18px; font-size: 0.92rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 17px; height: 17px;">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
                 <span>Choose PDF File</span>
+              </button>
+              <button class="btn btn-accent" id="btn-dropzone-sample" type="button" style="padding: 10px 16px; font-size: 0.92rem;" title="Generate and open a realistic 1-page sample invoice PDF locally">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+                <span>Try Sample PDF</span>
+              </button>
+              <button class="btn btn-secondary" id="btn-dropzone-blank" type="button" style="padding: 10px 16px; font-size: 0.92rem;" title="Start a new blank A4 PDF document">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>Create Blank PDF</span>
               </button>
             </div>
 
@@ -3918,13 +4041,14 @@ body.batch-editor-open .pdf-text-element .text-element-handle {
           <section class="landing-documentation">
             <!-- Site Navigation Bar -->
             <nav class="landing-nav-bar" aria-label="Site Documentation & Resources">
-              <a href="guide.html" class="landing-nav-link">📘 Tutorials &amp; User Guide</a>
-              <a href="guide-thai-pdf.html" class="landing-nav-link">🇹🇭 Thai PDF Engine</a>
-              <a href="guide-pdf-to-excel.html" class="landing-nav-link">📊 PDF to Excel (.xlsx)</a>
-              <a href="guide-pdf-security.html" class="landing-nav-link">🛡️ Redaction &amp; AES-256</a>
-              <a href="changelog.html" class="landing-nav-link">🚀 Release Notes (v1–v18)</a>
-              <a href="about.html" class="landing-nav-link">⚙️ About</a>
-              <a href="contact.html" class="landing-nav-link">✉️ Contact</a>
+              <a href="articles.html" class="landing-nav-link">📚 Knowledge Base</a>
+              <a href="guide.html" class="landing-nav-link">📘 User Guide</a>
+              <a href="guide-edit-pdf-text.html" class="landing-nav-link">✍️ Edit Text</a>
+              <a href="guide-batch-pdf-headers.html" class="landing-nav-link">📑 Batch Headers</a>
+              <a href="guide-thai-pdf.html" class="landing-nav-link">🇹🇭 Thai PDF</a>
+              <a href="guide-pdf-to-excel.html" class="landing-nav-link">📊 PDF to Excel</a>
+              <a href="guide-pdf-security.html" class="landing-nav-link">🛡️ Security</a>
+              <a href="guide-filesystem-api-offline-pdf.html" class="landing-nav-link">💾 Offline &amp; Disk Save</a>
             </nav>
 
             <!-- 1. Overview, Core Benefits & Visual Tour -->
@@ -3998,33 +4122,6 @@ body.batch-editor-open .pdf-text-element .text-element-handle {
                 </div>
               </div>
             </div>
-
-            <!-- Google AdSense Editorial Banner (Separated cleanly inside content flow) -->
-            <div class="landing-ad-section">
-              <div class="landing-ad-label">Advertisement</div>
-              <ins class="adsbygoogle"
-                   style="display:block; min-width: 280px; min-height: 90px;"
-                   data-ad-client="ca-pub-2755334129768775"
-                   data-ad-slot="1967935125"
-                   data-ad-format="auto"
-                   data-full-width-responsive="true"></ins>
-              <script>
-                try {
-                  const lockContainers = [document.getElementById('app'), document.querySelector('.app-body')];
-                  lockContainers.forEach(el => {
-                    if (!el) return;
-                    const obs = new MutationObserver(() => {
-                      if (el.style.height) el.style.removeProperty('height');
-                    });
-                    obs.observe(el, { attributes: true, attributeFilter: ['style'] });
-                  });
-                  if (window.location.protocol.startsWith('http')) {
-                    (adsbygoogle = window.adsbygoogle || []).push({});
-                  }
-                } catch (e) {}
-              </script>
-            </div>
-
             <!-- 2. Step-by-Step User Guide -->
             <div class="landing-doc-section">
               <h3>
@@ -4098,33 +4195,100 @@ body.batch-editor-open .pdf-text-element .text-element-handle {
               </div>
             </div>
 
-            <!-- 4. Technical Architecture, Deep-Dive Articles & Recent Releases -->
+            <!-- 4. Technical Architecture, Deep-Dive Articles & Compatibility Matrix -->
             <div class="landing-doc-section">
               <h3>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                Engineering Deep-Dives &amp; Recent Releases (v18)
+                PDF Engineering Knowledge Base &amp; Version 18 Capabilities
               </h3>
               <p>
-                PDFGod combines Mozilla's <code>PDF.js</code> rendering engine with <code>PDF-Lib</code> and <code>@pdf-lib/fontkit</code> for true vector reconstruction, custom TrueType CMap glyph shaping, and 256-bit AES encryption. In <strong>Version 18</strong>, PDFGod integrates the W3C <strong>File System Access API</strong> (<code>showOpenFilePicker</code>, <code>showSaveFilePicker</code>, and <code>FileSystemFileHandle.createWritable()</code>) so you can overwrite existing PDF files directly in place on your disk without browser download managers creating duplicate numbered copies.
+                PDFGod combines Mozilla's <code>PDF.js</code> rendering engine with <code>PDF-Lib</code> and <code>@pdf-lib/fontkit</code> for true vector reconstruction, custom TrueType CMap glyph shaping, and 256-bit AES encryption. In <strong>Version 18</strong>, PDFGod integrates the W3C <strong>File System Access API</strong> (<code>showOpenFilePicker</code>, <code>showSaveFilePicker</code>, and <code>FileSystemFileHandle.createWritable()</code>) so existing PDF files are overwritten directly in place on disk without browser download managers generating numbered duplicates such as <code>invoice (1).pdf</code>.
+              </p>
+              <p>
+                Explore all nine original technical engineering guides inside the <a href="articles.html" style="color: #60a5fa;">PDFGod Knowledge Base</a>:
               </p>
 
               <div class="landing-article-links">
+                <a href="guide-edit-pdf-text.html" class="landing-article-card">
+                  <h4>✍️ In-Place PDF Text Matrices</h4>
+                  <p>Extracting affine text matrices, font matching, two-stage box vs. caret UX, arrow-key nudging, and Center-on-Page width math.</p>
+                </a>
+                <a href="guide-batch-pdf-headers.html" class="landing-article-card">
+                  <h4>📑 Batch Multi-Page Headers</h4>
+                  <p>Spatial coordinate matching across 50+ pages, Visual Layout Preview offsets, and reusable LocalStorage Saved Layers.</p>
+                </a>
+                <a href="guide-sign-pdf-online.html" class="landing-article-card">
+                  <h4>🖋️ Signatures &amp; Company Seals</h4>
+                  <p>Quadratic Bézier ink smoothing, ESIGN/UETA electronic signature overview, script fonts, and aspect-locked PNG stamps.</p>
+                </a>
+                <a href="guide-organize-merge-split-pdf.html" class="landing-article-card">
+                  <h4>🗂️ Lossless Page Management</h4>
+                  <p>Page-tree copying without recompression, 1/2/3-column sorting, shift-click extraction, and synchronized 90° annotation rotation.</p>
+                </a>
                 <a href="guide-thai-pdf.html" class="landing-article-card">
                   <h4>🇹🇭 Solving Thai PDF Typography</h4>
-                  <p>How PDFGod handles stacked tone marks, Sarabun TrueType embedding, Windows-874 PUA normalization, and ToUnicode CMaps.</p>
+                  <p>Stacked tone marks, bundled Sarabun TrueType fonts, Windows-874 PUA normalization, and ToUnicode CMap repair.</p>
                 </a>
                 <a href="guide-pdf-to-excel.html" class="landing-article-card">
-                  <h4>📊 Extracting PDF Tables to Excel</h4>
-                  <p>Spatial grid clustering, horizontal/vertical vector line extraction, and pure JavaScript OpenXML (.xlsx) workbook generation.</p>
+                  <h4>📊 PDF Tables to Excel (.xlsx)</h4>
+                  <p>Vector path border parsing, Y-baseline row clustering, currency detection, and zero-dependency OpenXML ZIP packaging.</p>
                 </a>
                 <a href="guide-pdf-security.html" class="landing-article-card">
                   <h4>🛡️ Stream Redaction &amp; AES-256</h4>
-                  <p>Why visual black boxes leak hidden text, how real BT...ET stream redaction works, and client-side AES-256 encryption.</p>
+                  <p>Why black overlay boxes leak text, stripping BT...ET stream tokens, RC4 vs. AES-256 revisions, and post-redaction audits.</p>
+                </a>
+                <a href="guide-filesystem-api-offline-pdf.html" class="landing-article-card">
+                  <h4>💾 File System API &amp; Offline HTML</h4>
+                  <p>Direct disk overwrites with FileSystemFileHandle, Chromium vs. Safari/Firefox fallbacks, and Blob-URL Web Worker bundling.</p>
+                </a>
+                <a href="guide-hipaa-gdpr-local-pdf.html" class="landing-article-card">
+                  <h4>🔒 HIPAA, GDPR &amp; Local Workflows</h4>
+                  <p>Data minimization for medical EOBs and tax records, verifying zero outbound traffic in DevTools, and localStorage hygiene.</p>
                 </a>
               </div>
 
+              <h4 style="color: var(--text-light); font-size: 1rem; margin: 22px 0 8px;">Browser &amp; File System Access Compatibility Matrix</h4>
+              <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 6px;">
+                  <thead>
+                    <tr style="background: rgba(15, 23, 42, 0.7);">
+                      <th style="text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #93c5fd;">Browser</th>
+                      <th style="text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #93c5fd;">PDF Editing &amp; Export</th>
+                      <th style="text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #93c5fd;">Direct In-Place Save</th>
+                      <th style="text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #93c5fd;">Offline Single-File</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #f8fafc;">Google Chrome / Edge</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Full support</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #34d399;">Native overwrite (<code>createWritable</code>)</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Yes</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #f8fafc;">Brave / Opera / Vivaldi</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Full support</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #34d399;">Native overwrite (where enabled)</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Yes</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: #f8fafc;">Mozilla Firefox</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Full support</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Standard download fallback</td>
+                      <td style="padding: 8px 10px; border-bottom: 1px solid var(--border-dark); color: var(--text-muted);">Yes</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 10px; color: #f8fafc;">Apple Safari (macOS/iOS)</td>
+                      <td style="padding: 8px 10px; color: var(--text-muted);">Full support</td>
+                      <td style="padding: 8px 10px; color: var(--text-muted);">Standard download fallback</td>
+                      <td style="padding: 8px 10px; color: var(--text-muted);">Yes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
               <p style="margin-top: 16px;">
-                Browse the complete <a href="guide.html" style="color: #60a5fa;">PDFGod User Guide</a>, review all updates in the <a href="changelog.html" style="color: #60a5fa;">v1–v18 Changelog</a>, or download the standalone <a href="https://chayneps.github.io/pdfgod/pdfgod.html" style="color: #60a5fa;">offline single-file HTML bundle</a>.
+                Browse the complete <a href="guide.html" style="color: #60a5fa;">PDFGod User Guide</a>, review every release in the <a href="changelog.html" style="color: #60a5fa;">v1–v18 Changelog</a>, inspect the <a href="about.html" style="color: #60a5fa;">Architecture &amp; Author Overview</a>, or download the standalone <a href="https://chayneps.github.io/pdfgod/pdfgod.html" style="color: #60a5fa;">offline single-file HTML bundle</a>.
               </p>
             </div>
 
@@ -4135,30 +4299,39 @@ body.batch-editor-open .pdf-text-element .text-element-handle {
                 Privacy Policy &amp; Advertising Disclosures
               </h3>
               <p>
-                <strong>Document Privacy Commitment:</strong> PDFGod does not collect, inspect, store, or transmit any documents, text contents, images, or signature graphics that you open or edit in this software. All operations take place strictly within your local device memory.
+                <strong>Document Privacy Commitment:</strong> PDFGod does not collect, inspect, store, or transmit any documents, text contents, images, or signature graphics opened or edited in this software. All document operations execute strictly inside local device memory.
               </p>
               <p>
-                <strong>Third-Party Advertising &amp; Cookies:</strong> Third-party advertising companies, including Google AdSense, serve advertisements when you visit this website. Google and its advertising partners use cookies (such as the Google DoubleClick cookie) to serve relevant advertisements based on a user's prior visits to this website or other sites on the Internet.
+                <strong>Third-Party Advertising &amp; Cookies:</strong> Third-party advertising partners, including Google AdSense, serve advertisements on public documentation and landing pages of this website. Google and its advertising partners use cookies (such as the Google DoubleClick cookie) to serve relevant ads based on prior visits to this site or other sites on the Internet.
               </p>
               <p>
-                <strong>Personalized Ads Opt-Out:</strong> Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>. You may also opt out of third-party vendor cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Read the full <a href="privacy.html" style="color: #60a5fa;">Privacy Policy</a> and <a href="terms.html" style="color: #60a5fa;">Terms of Service</a>.
+                <strong>Personalized Ads Opt-Out:</strong> Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Read the full <a href="privacy.html" style="color: #60a5fa;">Privacy Policy</a> and <a href="terms.html" style="color: #60a5fa;">Terms of Service</a>.
               </p>
               <p>
-                <strong>Local Browser Storage:</strong> PDFGod utilizes browser <code>localStorage</code> strictly to persist non-identifiable user preferences, such as selected layout column counts, recent signature slots, and custom layer templates. No tracking or telemetry cookies are generated by PDFGod itself.
+                <strong>Local Browser Storage:</strong> PDFGod utilizes browser <code>localStorage</code> strictly to persist non-identifiable preferences, such as selected layout column counts, recent signature slots, and custom layer templates. No tracking or telemetry cookies are generated by PDFGod itself.
               </p>
 
               <div class="landing-footer">
                 <p style="margin-bottom: 8px;">
-                  <a href="index.html">PDF Editor Home</a> &bull;
-                  <a href="guide.html">Tutorials &amp; User Guide</a> &bull;
-                  <a href="guide-thai-pdf.html">Thai PDF Guide</a> &bull;
-                  <a href="guide-pdf-to-excel.html">PDF to Excel Guide</a> &bull;
-                  <a href="guide-pdf-security.html">Redaction &amp; Encryption</a> &bull;
-                  <a href="changelog.html">Changelog</a> &bull;
+                  <a href="index.html">Home</a> &bull;
+                  <a href="articles.html">Knowledge Base</a> &bull;
+                  <a href="guide.html">User Guide</a> &bull;
+                  <a href="guide-edit-pdf-text.html">Edit Text</a> &bull;
+                  <a href="guide-batch-pdf-headers.html">Batch Headers</a> &bull;
+                  <a href="guide-sign-pdf-online.html">Signatures</a> &bull;
+                  <a href="guide-organize-merge-split-pdf.html">Organize &amp; Split</a> &bull;
+                  <a href="guide-thai-pdf.html">Thai PDF</a> &bull;
+                  <a href="guide-pdf-to-excel.html">PDF to Excel</a> &bull;
+                  <a href="guide-pdf-security.html">Security</a> &bull;
+                  <a href="guide-filesystem-api-offline-pdf.html">File System API</a> &bull;
+                  <a href="guide-hipaa-gdpr-local-pdf.html">Privacy Workflows</a>
+                </p>
+                <p style="margin-bottom: 8px;">
+                  <a href="changelog.html">Changelog (v1–v18)</a> &bull;
                   <a href="about.html">About</a> &bull;
                   <a href="contact.html">Contact</a> &bull;
-                  <a href="privacy.html">Privacy</a> &bull;
-                  <a href="terms.html">Terms</a> &bull;
+                  <a href="privacy.html">Privacy Policy</a> &bull;
+                  <a href="terms.html">Terms of Service</a> &bull;
                   <a href="atom.xml">Atom Feed</a>
                 </p>
                 <p>
@@ -13925,10 +14098,25 @@ class UIController {
     const openBtn = document.querySelector('#btn-open-pdf');
     const dropzoneOpenBtn = document.querySelector('#btn-dropzone-open');
 
-    // Landing Dropzone button directly opens file picker
+    // Landing Dropzone buttons
+    const dropzoneSampleBtn = document.querySelector('#btn-dropzone-sample');
+    const dropzoneBlankBtn = document.querySelector('#btn-dropzone-blank');
+
     if (dropzoneOpenBtn) {
       dropzoneOpenBtn.addEventListener('click', () => {
         this.openPdfFileDialog();
+      });
+    }
+
+    if (dropzoneSampleBtn) {
+      dropzoneSampleBtn.addEventListener('click', () => {
+        this.openSamplePdf();
+      });
+    }
+
+    if (dropzoneBlankBtn) {
+      dropzoneBlankBtn.addEventListener('click', () => {
+        this.createNewBlankPdf();
       });
     }
 
@@ -14526,6 +14714,145 @@ class UIController {
     }
   }
 
+  // Toggle clean normal-scrolling landing mode vs locked full-screen PDF editor mode
+  setLandingMode(isLanding) {
+    if (isLanding) {
+      document.documentElement.classList.add('is-landing');
+      document.body.classList.add('is-landing');
+    } else {
+      document.documentElement.classList.remove('is-landing');
+      document.body.classList.remove('is-landing');
+      const appEl = document.getElementById('app');
+      const bodyEl = document.querySelector('.app-body');
+      if (appEl && appEl.style.height) appEl.style.removeProperty('height');
+      if (bodyEl && bodyEl.style.height) bodyEl.style.removeProperty('height');
+      if (typeof window.scrollTo === 'function') {
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+    }
+  }
+
+  // Create and open a clean 1-page blank PDF
+  async createNewBlankPdf() {
+    if (!window.PDFLib) {
+      this.showToast('PDF engine is still loading. Please try again in a moment.', 'error');
+      return;
+    }
+    try {
+      const { PDFDocument } = window.PDFLib;
+      const pdfDoc = await PDFDocument.create();
+      pdfDoc.addPage([595.28, 841.89]); // Standard A4 portrait
+      const bytes = await pdfDoc.save();
+      this.currentFileHandle = null;
+      await this.loadPdfBuffer(bytes, 'untitled.pdf');
+      this.showToast('Created blank A4 PDF. Use the toolbar to add text, shapes, or signatures.', 'success', 3500);
+    } catch (err) {
+      console.error('Failed to create blank PDF:', err);
+      this.showToast('Failed to create blank PDF.', 'error');
+    }
+  }
+
+  // Create and open a realistic 1-page vector sample invoice PDF for testing all tools
+  async openSamplePdf() {
+    if (!window.PDFLib) {
+      this.showToast('PDF engine is still loading. Please try again in a moment.', 'error');
+      return;
+    }
+    try {
+      const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+      const pdfDoc = await PDFDocument.create();
+      const page = pdfDoc.addPage([612, 792]); // US Letter
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+      const dark = rgb(0.08, 0.12, 0.2);
+      const muted = rgb(0.38, 0.43, 0.5);
+      const accent = rgb(0.15, 0.39, 0.92);
+      const border = rgb(0.75, 0.8, 0.86);
+      const headerFill = rgb(0.93, 0.95, 0.98);
+
+      // Header Banner
+      page.drawText('NORTHSTAR CONSULTING', { x: 48, y: 726, size: 19, font: fontBold, color: accent });
+      page.drawText('SAMPLE INVOICE #INV-2026-108', { x: 48, y: 702, size: 12, font: fontBold, color: dark });
+      page.drawLine({ start: { x: 48, y: 690 }, end: { x: 564, y: 690 }, thickness: 1.5, color: accent });
+
+      // Editable Metadata
+      page.drawText('Invoice Date: December 20, 2026', { x: 48, y: 666, size: 10.5, font, color: dark });
+      page.drawText('Payment Due: January 19, 2027', { x: 48, y: 648, size: 10.5, font, color: dark });
+      page.drawText('Bill To: Pacific Harbor Systems Inc.', { x: 320, y: 666, size: 10.5, font: fontBold, color: dark });
+      page.drawText('420 Market Street, Suite 300', { x: 320, y: 648, size: 10, font, color: muted });
+      page.drawText('Portland, OR 97204', { x: 320, y: 632, size: 10, font, color: muted });
+
+      page.drawText('Try editing any text below with Select text (E), exporting this table to Excel (.xlsx), or signing at the bottom.', {
+        x: 48, y: 600, size: 9.5, font, color: muted,
+      });
+
+      // Bordered 4-column x 4-row financial table
+      const colX = [48, 320, 392, 474, 564];
+      const rowY = [572, 544, 514, 484, 454, 424]; // 1 header + 4 rows (last row total)
+
+      // Header shading
+      page.drawRectangle({ x: colX[0], y: rowY[1], width: colX[4] - colX[0], height: rowY[0] - rowY[1], color: headerFill });
+
+      // Horizontal & vertical grid lines
+      for (const y of rowY) {
+        page.drawLine({ start: { x: colX[0], y }, end: { x: colX[4], y }, thickness: 0.75, color: border });
+      }
+      for (const x of colX) {
+        page.drawLine({ start: { x, y: rowY[0] }, end: { x, y: rowY[5] }, thickness: 0.75, color: border });
+      }
+
+      // Header labels
+      page.drawText('Service Description', { x: colX[0] + 10, y: 554, size: 10, font: fontBold, color: dark });
+      page.drawText('Hours', { x: colX[1] + 16, y: 554, size: 10, font: fontBold, color: dark });
+      page.drawText('Rate', { x: colX[2] + 24, y: 554, size: 10, font: fontBold, color: dark });
+      page.drawText('Amount', { x: colX[3] + 22, y: 554, size: 10, font: fontBold, color: dark });
+
+      const rows = [
+        ['Document Workflow Architecture Audit', '8', '$150.00', '$1,200.00'],
+        ['PDF Typography & CMap Validation', '5', '$150.00', '$750.00'],
+        ['Security Review & Encryption Setup', '4', '$125.00', '$500.00'],
+      ];
+      rows.forEach((r, idx) => {
+        const baseline = rowY[idx + 2] + 10;
+        page.drawText(r[0], { x: colX[0] + 10, y: baseline, size: 10, font, color: dark });
+        page.drawText(r[1], { x: colX[1] + 28, y: baseline, size: 10, font, color: dark });
+        page.drawText(r[2], { x: colX[2] + 18, y: baseline, size: 10, font, color: dark });
+        page.drawText(r[3], { x: colX[3] + 16, y: baseline, size: 10, font, color: dark });
+      });
+
+      // Total row
+      page.drawText('Total Due (USD)', { x: colX[0] + 10, y: rowY[5] + 10, size: 10.5, font: fontBold, color: dark });
+      page.drawText('17', { x: colX[1] + 25, y: rowY[5] + 10, size: 10.5, font: fontBold, color: dark });
+      page.drawText('$2,450.00', { x: colX[3] + 14, y: rowY[5] + 10, size: 10.5, font: fontBold, color: accent });
+
+      // Notes / Agreement Block
+      page.drawText('Terms & Notes', { x: 48, y: 376, size: 11, font: fontBold, color: dark });
+      page.drawText('1. Payment is due within 30 days of the invoice date listed above.', { x: 48, y: 356, size: 10, font, color: muted });
+      page.drawText('2. This sample PDF is generated 100% locally in browser memory — zero server uploads.', { x: 48, y: 338, size: 10, font, color: muted });
+      page.drawText('3. Use Whiteout (R), Highlighter (Shift+H), or Signature (G) to test editing tools.', { x: 48, y: 320, size: 10, font, color: muted });
+
+      // Signature Line
+      page.drawText('Approval & Sign-Off', { x: 48, y: 242, size: 11, font: fontBold, color: dark });
+      page.drawLine({ start: { x: 48, y: 186 }, end: { x: 268, y: 186 }, thickness: 1, color: dark });
+      page.drawText('Authorized Signature', { x: 48, y: 170, size: 9.5, font, color: muted });
+      page.drawLine({ start: { x: 330, y: 186 }, end: { x: 510, y: 186 }, thickness: 1, color: dark });
+      page.drawText('Date Signed', { x: 330, y: 170, size: 9.5, font, color: muted });
+
+      // Footer
+      page.drawLine({ start: { x: 48, y: 74 }, end: { x: 564, y: 74 }, thickness: 0.5, color: border });
+      page.drawText('Generated by PDFGod v18 — Client-Side In-Browser PDF Editor', { x: 48, y: 56, size: 9, font, color: muted });
+
+      const bytes = await pdfDoc.save();
+      this.currentFileHandle = null;
+      await this.loadPdfBuffer(bytes, 'sample-invoice.pdf');
+      this.showToast('Sample invoice PDF opened — try Select text (E), Excel export, or Signature (G).', 'success', 4000);
+    } catch (err) {
+      console.error('Failed to generate sample PDF:', err);
+      this.showToast('Failed to open sample PDF.', 'error');
+    }
+  }
+
   // Reset editor state and return to landing dropzone
   resetToLanding() {
     if (this.openPdfTimer) {
@@ -14560,6 +14887,7 @@ class UIController {
     }
     if (this.thumbnailList) this.thumbnailList.innerHTML = '';
     if (this.emptyDropzone) this.emptyDropzone.style.display = 'flex';
+    this.setLandingMode(true);
 
     this.updatePageIndicator();
     this.updatePasswordProtectionIcon();
@@ -14592,9 +14920,10 @@ class UIController {
     // Update password protection icon based on loaded PDF
     this.updatePasswordProtectionIcon();
 
-    // Hide empty dropzone, show document container
+    // Hide empty dropzone, leave landing mode BEFORE layout/rendering measurements
     if (this.emptyDropzone) this.emptyDropzone.style.display = 'none';
     if (this.docContainer) this.docContainer.style.display = '';
+    this.setLandingMode(false);
 
     this.currentPage = 0;
     this.selectedPages = new Set([0]);
@@ -15539,9 +15868,16 @@ class UIController {
     const addBlankBtns = document.querySelectorAll('[data-action="add-blank-page"]');
     addBlankBtns.forEach(btn => {
       btn.addEventListener('click', async () => {
+        if (this.pdfEngine.getPageCount() === 0) {
+          await this.createNewBlankPdf();
+          return;
+        }
         const newIdx = this.pdfEngine.addBlankPage(this.currentPage);
         this.annotationManager.handlePageInserted(newIdx);
         this.isDirty = true;
+        if (this.emptyDropzone) this.emptyDropzone.style.display = 'none';
+        if (this.docContainer) this.docContainer.style.display = '';
+        this.setLandingMode(false);
         await this.renderDocument();
         await this.renderThumbnails();
         this.switchActivePage(newIdx);

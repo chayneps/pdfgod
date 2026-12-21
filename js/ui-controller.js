@@ -238,10 +238,25 @@ class UIController {
     const openBtn = document.querySelector('#btn-open-pdf');
     const dropzoneOpenBtn = document.querySelector('#btn-dropzone-open');
 
-    // Landing Dropzone button directly opens file picker
+    // Landing Dropzone buttons
+    const dropzoneSampleBtn = document.querySelector('#btn-dropzone-sample');
+    const dropzoneBlankBtn = document.querySelector('#btn-dropzone-blank');
+
     if (dropzoneOpenBtn) {
       dropzoneOpenBtn.addEventListener('click', () => {
         this.openPdfFileDialog();
+      });
+    }
+
+    if (dropzoneSampleBtn) {
+      dropzoneSampleBtn.addEventListener('click', () => {
+        this.openSamplePdf();
+      });
+    }
+
+    if (dropzoneBlankBtn) {
+      dropzoneBlankBtn.addEventListener('click', () => {
+        this.createNewBlankPdf();
       });
     }
 
@@ -839,6 +854,145 @@ class UIController {
     }
   }
 
+  // Toggle clean normal-scrolling landing mode vs locked full-screen PDF editor mode
+  setLandingMode(isLanding) {
+    if (isLanding) {
+      document.documentElement.classList.add('is-landing');
+      document.body.classList.add('is-landing');
+    } else {
+      document.documentElement.classList.remove('is-landing');
+      document.body.classList.remove('is-landing');
+      const appEl = document.getElementById('app');
+      const bodyEl = document.querySelector('.app-body');
+      if (appEl && appEl.style.height) appEl.style.removeProperty('height');
+      if (bodyEl && bodyEl.style.height) bodyEl.style.removeProperty('height');
+      if (typeof window.scrollTo === 'function') {
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+    }
+  }
+
+  // Create and open a clean 1-page blank PDF
+  async createNewBlankPdf() {
+    if (!window.PDFLib) {
+      this.showToast('PDF engine is still loading. Please try again in a moment.', 'error');
+      return;
+    }
+    try {
+      const { PDFDocument } = window.PDFLib;
+      const pdfDoc = await PDFDocument.create();
+      pdfDoc.addPage([595.28, 841.89]); // Standard A4 portrait
+      const bytes = await pdfDoc.save();
+      this.currentFileHandle = null;
+      await this.loadPdfBuffer(bytes, 'untitled.pdf');
+      this.showToast('Created blank A4 PDF. Use the toolbar to add text, shapes, or signatures.', 'success', 3500);
+    } catch (err) {
+      console.error('Failed to create blank PDF:', err);
+      this.showToast('Failed to create blank PDF.', 'error');
+    }
+  }
+
+  // Create and open a realistic 1-page vector sample invoice PDF for testing all tools
+  async openSamplePdf() {
+    if (!window.PDFLib) {
+      this.showToast('PDF engine is still loading. Please try again in a moment.', 'error');
+      return;
+    }
+    try {
+      const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+      const pdfDoc = await PDFDocument.create();
+      const page = pdfDoc.addPage([612, 792]); // US Letter
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+      const dark = rgb(0.08, 0.12, 0.2);
+      const muted = rgb(0.38, 0.43, 0.5);
+      const accent = rgb(0.15, 0.39, 0.92);
+      const border = rgb(0.75, 0.8, 0.86);
+      const headerFill = rgb(0.93, 0.95, 0.98);
+
+      // Header Banner
+      page.drawText('NORTHSTAR CONSULTING', { x: 48, y: 726, size: 19, font: fontBold, color: accent });
+      page.drawText('SAMPLE INVOICE #INV-2026-108', { x: 48, y: 702, size: 12, font: fontBold, color: dark });
+      page.drawLine({ start: { x: 48, y: 690 }, end: { x: 564, y: 690 }, thickness: 1.5, color: accent });
+
+      // Editable Metadata
+      page.drawText('Invoice Date: December 20, 2026', { x: 48, y: 666, size: 10.5, font, color: dark });
+      page.drawText('Payment Due: January 19, 2027', { x: 48, y: 648, size: 10.5, font, color: dark });
+      page.drawText('Bill To: Pacific Harbor Systems Inc.', { x: 320, y: 666, size: 10.5, font: fontBold, color: dark });
+      page.drawText('420 Market Street, Suite 300', { x: 320, y: 648, size: 10, font, color: muted });
+      page.drawText('Portland, OR 97204', { x: 320, y: 632, size: 10, font, color: muted });
+
+      page.drawText('Try editing any text below with Select text (E), exporting this table to Excel (.xlsx), or signing at the bottom.', {
+        x: 48, y: 600, size: 9.5, font, color: muted,
+      });
+
+      // Bordered 4-column x 4-row financial table
+      const colX = [48, 320, 392, 474, 564];
+      const rowY = [572, 544, 514, 484, 454, 424]; // 1 header + 4 rows (last row total)
+
+      // Header shading
+      page.drawRectangle({ x: colX[0], y: rowY[1], width: colX[4] - colX[0], height: rowY[0] - rowY[1], color: headerFill });
+
+      // Horizontal & vertical grid lines
+      for (const y of rowY) {
+        page.drawLine({ start: { x: colX[0], y }, end: { x: colX[4], y }, thickness: 0.75, color: border });
+      }
+      for (const x of colX) {
+        page.drawLine({ start: { x, y: rowY[0] }, end: { x, y: rowY[5] }, thickness: 0.75, color: border });
+      }
+
+      // Header labels
+      page.drawText('Service Description', { x: colX[0] + 10, y: 554, size: 10, font: fontBold, color: dark });
+      page.drawText('Hours', { x: colX[1] + 16, y: 554, size: 10, font: fontBold, color: dark });
+      page.drawText('Rate', { x: colX[2] + 24, y: 554, size: 10, font: fontBold, color: dark });
+      page.drawText('Amount', { x: colX[3] + 22, y: 554, size: 10, font: fontBold, color: dark });
+
+      const rows = [
+        ['Document Workflow Architecture Audit', '8', '$150.00', '$1,200.00'],
+        ['PDF Typography & CMap Validation', '5', '$150.00', '$750.00'],
+        ['Security Review & Encryption Setup', '4', '$125.00', '$500.00'],
+      ];
+      rows.forEach((r, idx) => {
+        const baseline = rowY[idx + 2] + 10;
+        page.drawText(r[0], { x: colX[0] + 10, y: baseline, size: 10, font, color: dark });
+        page.drawText(r[1], { x: colX[1] + 28, y: baseline, size: 10, font, color: dark });
+        page.drawText(r[2], { x: colX[2] + 18, y: baseline, size: 10, font, color: dark });
+        page.drawText(r[3], { x: colX[3] + 16, y: baseline, size: 10, font, color: dark });
+      });
+
+      // Total row
+      page.drawText('Total Due (USD)', { x: colX[0] + 10, y: rowY[5] + 10, size: 10.5, font: fontBold, color: dark });
+      page.drawText('17', { x: colX[1] + 25, y: rowY[5] + 10, size: 10.5, font: fontBold, color: dark });
+      page.drawText('$2,450.00', { x: colX[3] + 14, y: rowY[5] + 10, size: 10.5, font: fontBold, color: accent });
+
+      // Notes / Agreement Block
+      page.drawText('Terms & Notes', { x: 48, y: 376, size: 11, font: fontBold, color: dark });
+      page.drawText('1. Payment is due within 30 days of the invoice date listed above.', { x: 48, y: 356, size: 10, font, color: muted });
+      page.drawText('2. This sample PDF is generated 100% locally in browser memory — zero server uploads.', { x: 48, y: 338, size: 10, font, color: muted });
+      page.drawText('3. Use Whiteout (R), Highlighter (Shift+H), or Signature (G) to test editing tools.', { x: 48, y: 320, size: 10, font, color: muted });
+
+      // Signature Line
+      page.drawText('Approval & Sign-Off', { x: 48, y: 242, size: 11, font: fontBold, color: dark });
+      page.drawLine({ start: { x: 48, y: 186 }, end: { x: 268, y: 186 }, thickness: 1, color: dark });
+      page.drawText('Authorized Signature', { x: 48, y: 170, size: 9.5, font, color: muted });
+      page.drawLine({ start: { x: 330, y: 186 }, end: { x: 510, y: 186 }, thickness: 1, color: dark });
+      page.drawText('Date Signed', { x: 330, y: 170, size: 9.5, font, color: muted });
+
+      // Footer
+      page.drawLine({ start: { x: 48, y: 74 }, end: { x: 564, y: 74 }, thickness: 0.5, color: border });
+      page.drawText('Generated by PDFGod v18 — Client-Side In-Browser PDF Editor', { x: 48, y: 56, size: 9, font, color: muted });
+
+      const bytes = await pdfDoc.save();
+      this.currentFileHandle = null;
+      await this.loadPdfBuffer(bytes, 'sample-invoice.pdf');
+      this.showToast('Sample invoice PDF opened — try Select text (E), Excel export, or Signature (G).', 'success', 4000);
+    } catch (err) {
+      console.error('Failed to generate sample PDF:', err);
+      this.showToast('Failed to open sample PDF.', 'error');
+    }
+  }
+
   // Reset editor state and return to landing dropzone
   resetToLanding() {
     if (this.openPdfTimer) {
@@ -873,6 +1027,7 @@ class UIController {
     }
     if (this.thumbnailList) this.thumbnailList.innerHTML = '';
     if (this.emptyDropzone) this.emptyDropzone.style.display = 'flex';
+    this.setLandingMode(true);
 
     this.updatePageIndicator();
     this.updatePasswordProtectionIcon();
@@ -905,9 +1060,10 @@ class UIController {
     // Update password protection icon based on loaded PDF
     this.updatePasswordProtectionIcon();
 
-    // Hide empty dropzone, show document container
+    // Hide empty dropzone, leave landing mode BEFORE layout/rendering measurements
     if (this.emptyDropzone) this.emptyDropzone.style.display = 'none';
     if (this.docContainer) this.docContainer.style.display = '';
+    this.setLandingMode(false);
 
     this.currentPage = 0;
     this.selectedPages = new Set([0]);
@@ -1852,9 +2008,16 @@ class UIController {
     const addBlankBtns = document.querySelectorAll('[data-action="add-blank-page"]');
     addBlankBtns.forEach(btn => {
       btn.addEventListener('click', async () => {
+        if (this.pdfEngine.getPageCount() === 0) {
+          await this.createNewBlankPdf();
+          return;
+        }
         const newIdx = this.pdfEngine.addBlankPage(this.currentPage);
         this.annotationManager.handlePageInserted(newIdx);
         this.isDirty = true;
+        if (this.emptyDropzone) this.emptyDropzone.style.display = 'none';
+        if (this.docContainer) this.docContainer.style.display = '';
+        this.setLandingMode(false);
         await this.renderDocument();
         await this.renderThumbnails();
         this.switchActivePage(newIdx);
